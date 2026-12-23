@@ -64,7 +64,7 @@ submit_blocked=true  secret_leak=false  禁止：可以投标 / 可以开工
 
 </details>
 
-**是什么** — 装箱引擎 `pack-ship` 做了 128 次评测，招标解析、招标与投标响应比对、招标↔装柜联动等也各有可复跑的检查；其余岗位是 SOP 技能，深度见下表，不是 66 个引擎。工作台覆盖土木 / 施工 / 投标 16 大类。每岗一份 `SKILL.md` 按 SOP 出稿；**硬数字（坐标、柜数、单价）只由确定性工具算**，模型负责路由和起草；`workbench/seed.json` 里的 19 个高风险岗（结构、岩土、安全交底等）写盘前**须持证人员打出确认句**。投标三岗（bid-parse / bid-tech / bid-compliance）是低风险岗，不问确认句，但成稿一律 `submit_blocked=true`，资格和否决条款逐行留给人。产出是内部讨论草稿，不是签认件。CI 每次提交只跑 2 lane × 1 round 离线切片，128 次全量评测是另一次留档复跑。CAD、施工计划和箱单台账是预览工具，不是签认模型。
+**是什么** — 装箱引擎 `pack-ship` 做了 128 次评测，招标解析、招标与投标响应比对、招标↔装柜联动等也各有可复跑的检查；其余岗位是 SOP 技能，深度见下表，不是 66 个引擎。工作台覆盖土木 / 施工 / 投标 16 大类。每岗一份 `SKILL.md` 按 SOP 出稿；**硬数字（坐标、柜数、单价）只由确定性工具算**，模型负责路由和讲解，成稿由程序按该岗的栏目写；`workbench/seed.json` 里的 19 个高风险岗（结构、岩土、安全交底等）写盘前**须持证人员打出确认句**。投标三岗（bid-parse / bid-tech / bid-compliance）是低风险岗，不问确认句，但成稿一律 `submit_blocked=true`，资格和否决条款逐行留给人。产出是内部讨论草稿，不是签认件。CI 每次提交只跑 2 lane × 1 round 离线切片，128 次全量评测是另一次留档复跑。CAD、施工计划和箱单台账是预览工具，不是签认模型。
 
 **给谁用** — 物机 / 物流 / 投标岗的日常起草与装柜计算。装箱引擎 pack-ship 是其中一岗，也是前身独立仓 `packing-agent`（已并入本仓，旧链接自动跳转）。
 
@@ -163,7 +163,7 @@ docs/                # 装箱架构与产品主线
 ## 装箱引擎（原 packing-agent）
 
 架构：**大 Team ⊃ Team A（成箱）+ Team B（拼柜）** · Harness 0.6.4  
-NL → IntentSpec → 白名单 tools → HITL → 影子评测。
+NL → IntentSpec → 白名单 tools 成箱 → HITL → 白名单 tools 拼柜 → 影子评测。
 
 ![Packing HITL graph](docs/diagrams/langgraph-create-app.jpg)
 
