@@ -38,7 +38,16 @@ def summary(r: dict) -> dict:
     # fits is a separate number, and the one a reader actually wants.
     can_fit_true = sum(1 for rd in rounds if rd.get("can_fit") is True)
     can_fit_false = sum(1 for rd in rounds if rd.get("can_fit") is False)
+    # load_material_bank() deals the two D-Wave samples to the lanes in turn: even lanes hold variants
+    # of the 4-row sample, odd lanes of the 7-row one. A pooled 71/128 hides that one of them always fits.
+    fit_by_sample = [[0, 0], [0, 0]]
+    for rd in rounds:
+        cell = fit_by_sample[int(rd["lane_id"]) % 2]
+        cell[0] += rd.get("can_fit") is True
+        cell[1] += 1
     return {
+        "fit_by_sample": fit_by_sample,
+        "fit_need_revision": sum(1 for rd in rounds if rd.get("can_fit") is True and rd.get("phase") == "need_revision"),
         "lanes": int(r["lanes"]),
         "rounds_per_lane": int(r["rounds_per_lane"]),
         "expected": int(r["total_runs_expected"]),
@@ -71,6 +80,8 @@ def table(s: dict) -> str:
         f"| per-run time, median / max | {s['dt_median_s']:.1f} s / {s['dt_max_s']:.1f} s |",
         f"| terminal phases | {', '.join(f'{k}: {v}' for k, v in sorted(s['phases'].items()))} |",
         f"| can_fit True / False (PASS = the pipeline completed, not that the cargo fits) | {s['can_fit_true']} / {s['can_fit_false']} |",
+        f"| can_fit True, 4-row sample / 7-row sample (one piece per row) | {'; '.join(f'{a} of {b}' for a, b in s['fit_by_sample'])} |",
+        f"| need_revision although can_fit is True | {s['fit_need_revision']} |",
         f"| entry | `{s['entry']}` |",
         f"| finished | {s['finished_at']} |",
     ]
@@ -100,6 +111,20 @@ def check_readme(readme: Path, s: dict) -> list[str]:
         fit, of = (int(x) for x in m2.groups())
         if (fit, of) != (s["can_fit_true"], s["expected"]):
             problems.append(f"README says can_fit=True {fit}/{of}; archive has {s['can_fit_true']}/{s['expected']}")
+    # The figures are repeated in prose and in the table: every "N/128" and "N of 128" must be one the archive holds.
+    known = {s["pass"], s["can_fit_true"]}
+    for m3 in re.finditer(rf"(\d+)(?:/| of ){s['expected']}\b", text):
+        if int(m3.group(1)) not in known:
+            problems.append(f"README says {m3.group(0)!r}; the archive has {sorted(known)} of {s['expected']}")
+    # The split by sample, in the English table row or the Chinese one.
+    (a, na), (b, nb) = s["fit_by_sample"]
+    revision = s["phases"].get("need_revision", 0)
+    english = (rf"{s['can_fit_false']} returned `can_fit=False`", rf"{revision} runs ended in `need_revision`, {s['fit_need_revision']} of them",
+               rf"4-row sample {a} of {na} runs fit, on the 7-row sample {b} of {nb}\b")
+    chinese = (rf"其余 {s['can_fit_false']} 次 `can_fit=False`", rf"4 行的那份 {a}/{na} 次装得下，7 行的那份只有 {b}/{nb}\b", rf"`need_revision` {revision} 次")
+    for want in english if "Packing fan-out evaluation" in text else chinese:
+        if not re.search(want, text):
+            problems.append(f"README does not say {want!r}, which is what the archive holds")
     if s["records"] != s["expected"]:
         problems.append(f"archive holds {s['records']} per-run records, expected {s['expected']}")
     return problems

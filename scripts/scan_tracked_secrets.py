@@ -46,8 +46,11 @@ def _tracked() -> list[str]:
 def main() -> int:
     bad: list[str] = []
     files = _tracked()
+    if not files and (ROOT / ".git").exists():
+        print("FAIL scan_tracked_secrets: git listed no files in a checkout, nothing was scanned")
+        return 1
     if not files:
-        print("PASS scan_tracked_secrets (not a git checkout; skipped list)")
+        print("SKIP scan_tracked_secrets (not a git checkout; nothing scanned)")
         return 0
     for rel in files:
         name = rel.replace("\\", "/")

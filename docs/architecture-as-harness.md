@@ -1,7 +1,7 @@
 # Architecture as Harness
 
 This document maps **packing-agent** onto an **Agent Harness** vocabulary  
-(Runtime · Tools · Memory · Eval · Trace), for readers coming from Agent Infra / MiMo-style roles.
+(Runtime · Tools · Memory · Eval · Trace), for readers who know agent infrastructure but not packing.
 
 > Domain skin: container packing.  
 > **Product thesis is harness-shaped:** the model proposes and routes; **tools own numbers**;  

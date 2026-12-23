@@ -10,5 +10,5 @@ max_parallel = 4
 # JSON-RPC on this harness. Not the openai/codex binary. No Cloud.
 
 [workspace]
-# job_root = "C:/Users/LW/Documents/某工地"
+# job_root = "C:/Users/you/Documents/某工地"
 # 禁止 D:\layout

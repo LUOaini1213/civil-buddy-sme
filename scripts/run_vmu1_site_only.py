@@ -3,12 +3,13 @@
 VMU1 剩余未发 · 仅「送工地」料单 → 估算装箱柜数（标准箱库+混装）。
 
 数据源优先：
-  A:\\...\\POR\\VMU\\Material_Summary_VMU送工地.xlsx
+  环境变量 PACKING_POR_DIR 指向本机的料单目录（不在仓库里）：$PACKING_POR_DIR/VMU/Material_Summary_VMU送工地.xlsx
 排除：已到货=0 且 未到货=0 的空行；可选对照 已发货 目录。
 """
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from collections import Counter, defaultdict
@@ -18,8 +19,9 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-VMU_DIR = Path(r"A:\JOB\REDACTED-JOB\Project\6. Quality QAQC\6.06 POR\VMU")
-SHIPPED_DIR = Path(r"A:\JOB\REDACTED-JOB\Project\6. Quality QAQC\6.06 POR\已发货")
+POR_DIR = Path(os.environ.get("PACKING_POR_DIR") or ROOT / "output" / "private_por")
+VMU_DIR = POR_DIR / "VMU"
+SHIPPED_DIR = POR_DIR / "已发货"
 SITE_XLSX = VMU_DIR / "Material_Summary_VMU送工地.xlsx"
 OUT = ROOT / "output" / "vmu1_site_only"
 
@@ -202,7 +204,7 @@ def to_materials(rows: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List
             L, W, H, wt = 1500.0, 800.0, 600.0, max(n, 1) / max(units, 1) * 4.0
             unit, suffix = "不锈钢箱", f"×{per}/箱" if n >= 10 else ""
         elif "BOM0019" in pu or "瓦楞" in desc:
-            # 密装：半柜宽+可叠高，减少架数，便于龙申 1 柜与铁件拼满
+            # 密装：半柜宽+可叠高，减少架数，便于 1 柜与铁件拼满
             # 旧：80件/架 × 2400×1200×500 → 9 架常挤出第 2 柜
             # 新：140件/架 × 2200×1100×1100 → ~5 架，双排+可上二层
             per = 140
@@ -611,7 +613,6 @@ def main() -> int:
         f"|---|---|---|",
         f"| **订柜 N0** | **{n0}**（重量柜 {n_wt} / 有效体积柜 {n_vol} / 绑定 {booking.get('binding_constraint')}） | **给领导订舱/汇报用这个** |",
         f"| **3D 建议柜数** | **{prog_c}**（can_fit={can_fit}） | 当前成箱模型下的摆柜上界 |",
-        f"| REDACTED-REF 装货单对照 | 2 柜（约 19.8 t + 12.7 t） | 回归样例，非系统约束 |",
         "",
         f"| 明细 | 值 |",
         f"|---|---|",

@@ -1,7 +1,7 @@
 """IntentSpec：NL 通用 Agent 的结构化意图契约。
 
 用户自然语言 + 可选物料 → 统一 IntentSpec → packing_options / max_containers。
-场景名（龙申/工厂等）只是例子，不进入产品业务模型。
+场景名（单柜票/工厂票等）只是例子，不进入产品业务模型。
 """
 
 from __future__ import annotations

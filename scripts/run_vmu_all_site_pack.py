@@ -290,7 +290,6 @@ def main() -> int:
         "|------|:------------:|------|",
         "| `run_vmu_all_site_pack` / `run_vmu1_site_only` | 否 | 当量成箱 + **booking 订柜** + bin3d |",
         "| `--agents VMUx` | **是** | 主控→材料→结构→装箱→确认→规划→装载→评估→风险→出图→finalize |",
-        "| `run_nine_por_vmu_real`（历史） | 是 | POR/VMU1 提料尺寸+FAC 估算 |",
         "",
         "## 各批次订柜结果（booking 路径）",
         "",

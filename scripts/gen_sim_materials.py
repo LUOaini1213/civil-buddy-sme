@@ -575,7 +575,6 @@ python scripts/demo_nine_agents_trace.py   # 自带 demo 材料
 |------|------|
 | 仿真 | `test/sim_materials/` |
 | 真实工地 | `scripts/demo_vmu1_site.py` |
-| 真实已发 | `scripts/run_vmu1_shipped_REDACTED-REF.py` |
 """
     (out_root / "README.md").write_text(readme, encoding="utf-8")
     print("WROTE", out_root / "INDEX.json")

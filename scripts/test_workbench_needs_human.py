@@ -129,8 +129,18 @@ def test_pipeline_refuses_unmarked_array_rows() -> None:
     good = _pipeline([_row(quantity="3")], _sid())
     assert [(m["id"], m["quantity"]) for m in good["public"]["materials"]] == [("R1", 3)], good["public"]["materials"]
     assert good["summary"]["boxes"] == 3 and good["public"]["needs_human"] == [], good["summary"]
-    # 不在本次范围：只写 `qty: 5` 的行在这条路径上仍按 1 件（material_parser 不读 qty，实测 1 箱）。
-    # 这里不断言它——既不把缺陷钉进 CI，也不顺手改：一改 fan-out 喂的件数就变了，见 PR 说明。
+    # 只写 `qty` 的行：此前这条路径按 1 件装（1 箱、ship_ok=True），另外几件没有任何提示。
+    row = {k: v for k, v in _row().items() if k != "quantity"}
+    alias = _pipeline([{**row, "qty": 3}], _sid())
+    assert [(m["id"], m["quantity"], m["total_weight_kg"]) for m in alias["public"]["materials"]] == \
+        [(m["id"], m["quantity"], m["total_weight_kg"]) for m in good["public"]["materials"]], alias["public"]["materials"]
+    assert alias["summary"]["boxes"] == good["summary"]["boxes"] == 3, alias["summary"]
+    # 柜型在解析之前就按原始行选：那里也要按写明的件数算（6 件 1 m³ 与 1 件选出的柜型不同）
+    from packing_assistant.tools.container_select import recommend_container
+
+    cube = {"id": "C", "name": "件", "weight_kg": 100, "length_mm": 1000, "width_mm": 1000, "height_mm": 1000}
+    by_key = {key: recommend_container(materials=[{**cube, key: 6}]) for key in ("quantity", "数量", "qty")}
+    assert by_key["qty"] == by_key["数量"] == by_key["quantity"] != recommend_container(materials=[cube]), by_key
 
 
 def test_missing_weight_is_asked_about_too() -> None:

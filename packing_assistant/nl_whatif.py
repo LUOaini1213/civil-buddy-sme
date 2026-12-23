@@ -153,7 +153,7 @@ def _parse_intents(text: str) -> Dict[str, Any]:
         if re.search(r"锁|预算|工厂|专柜|只要", t):
             intents["lock_n"] = 2
     if re.search(r"一柜|一个柜|1\s*柜|单柜", t) and intents["lock_n"] is None:
-        if re.search(r"锁|预算|龙申|刚好|专柜|只要", t):
+        if re.search(r"锁|预算|刚好|专柜|只要", t):
             intents["lock_n"] = 1
 
     m2 = re.search(r"(?:少|减少|减)(?:到|至)?\s*(\d+)\s*柜", t)
@@ -199,7 +199,7 @@ def _parse_intents(text: str) -> Dict[str, Any]:
         intents["prefer_dense"] = True
     if re.search(r"出运严格|export_strict|严格出运", t, re.I):
         intents["prefer_export"] = True
-    if re.search(r"龙申|工地|送工地", t):
+    if re.search(r"工地|送工地", t):
         intents["site_line"] = True
     if re.search(r"工厂|送工厂", t):
         intents["factory_line"] = True

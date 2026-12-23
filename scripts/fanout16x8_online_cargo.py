@@ -182,6 +182,9 @@ def load_material_bank(
             mm["qty"] = max(1, int(mm.get("qty") or 1) + (lane % 3))
             mm["id"] = f"L{lane}_{mm.get('id')}"
             mm["name"] = f"L{lane}-{mm.get('name')}"
+            # The archived run packed one piece per row (the parser did not read `qty` then). Said
+            # here so a re-run measures the same thing; dropping this line packs the real counts.
+            mm["quantity"] = 1
             variant.append(mm)
         out.append(variant)
     while len(out) < n_lanes:

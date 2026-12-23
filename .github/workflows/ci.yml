@@ -206,7 +206,9 @@ jobs:
           print("frontend continue OK")
           PY
       - name: Fan-out evaluation archive matches the README numbers
-        run: python scripts/render_eval_table.py --check README.md
+        run: |
+          python scripts/render_eval_table.py --check README.md
+          python scripts/render_eval_table.py --check README.zh.md
       - name: P0 cog t80 (if materials present)
         run: |
           if [ -f test/sim_materials/t80_random_mixed_s20260729/materials.json ]; then

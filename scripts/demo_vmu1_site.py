@@ -106,7 +106,6 @@ def assemble_package(*, with_shipped: bool) -> Path:
 python scripts/demo_vmu1_site.py
 # 或分步：
 python scripts/run_vmu1_site_only.py
-python scripts/run_vmu1_shipped_REDACTED-REF.py   # 可选已发
 ```
 
 ## 提交前必跑
@@ -143,9 +142,7 @@ def main() -> int:
             print("FAIL run_vmu1_site_only", rc)
             return rc
         if args.with_shipped:
-            rc2 = _run([sys.executable, "scripts/run_vmu1_shipped_REDACTED-REF.py"], timeout=300)
-            if rc2 != 0:
-                print("WARN shipped script failed", rc2)
+            print("WARN --with-shipped: the shipped-load recalculation is not in this repository; skipped")
 
     pack = assemble_package(with_shipped=args.with_shipped or (OUT_SHIP / "VMU1_已发货_REDACTED-REF_装柜复算.md").exists())
 

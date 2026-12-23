@@ -43,7 +43,7 @@ def _est_from_materials(materials: Sequence[Dict[str, Any]]) -> Dict[str, float]
         L = float(m.get("length_mm") or m.get("L") or 0)
         W = float(m.get("width_mm") or m.get("W") or 0)
         H = float(m.get("height_mm") or m.get("H") or 0)
-        q = max(int(m.get("quantity") or m.get("q") or 1), 1)
+        q = max(int(m.get("quantity") or m.get("数量") or m.get("qty") or m.get("q") or 1), 1)
         wt = float(m.get("total_weight_kg") or 0) or float(m.get("weight_kg") or 0) * q
         max_L = max(max_L, L)
         max_H = max(max_H, H)

@@ -1,6 +1,6 @@
-# Harness design decisions (interview sheet)
+# Harness design decisions
 
-**Audience:** Agent Infra / Harness roles (e.g. MiMo Agent).  
+**Audience:** readers who want the reasons behind the runtime design.  
 **Thesis:** packing-agent is a **Development Harness** with a packing domain skin—not a “how many containers we saved” business demo.
 
 Related: [architecture-as-harness.md](./architecture-as-harness.md) · [agents-vs-tools.md](./agents-vs-tools.md) · [hitl-checkpoint.md](./hitl-checkpoint.md)
@@ -44,7 +44,7 @@ Primary framing is **reliability, boundaries, and measurability**—not packing 
 4. **Eval** — How do you detect illegal tools or steps/llm disagreement?  
 5. **Trace** — Where do you look after a failed run?
 
-Do **not** lead with carton utilization percentages in Agent Infra interviews.
+Carton utilization percentages say nothing about the harness; these five questions do.
 
 ---
 
@@ -56,8 +56,7 @@ Do **not** lead with carton utilization percentages in Agent Infra interviews.
 | Tool loop, gates, traces, shadow eval | Prefix/KV cache kernel, PD separation clusters |
 | Open-source maintainable prototype | Training co-evolution with foundation models |
 
-Inference literacy (Prefill/Decode, KV cache, batching) is complementary—see  
-`求职/12_Agent_四周补强/notes/llm-inference-for-agents.md`.
+Inference literacy (Prefill/Decode, KV cache, batching) is complementary and out of scope here.
 
 ---
 

@@ -25,7 +25,7 @@
 |------|------|----------|
 | ~15 | 旧：虚外廓当订柜分子时的错误柜数 | 历史对比叙事；勿再当业务目标 |
 | **N0≈2** | 现：VMU1 送工地剩余，重量主导 | `python scripts/demo_vmu1_site.py` |
-| **已发 2 柜** | REDACTED-REF 装货单 + 算法复算 | `python scripts/run_vmu1_shipped_REDACTED-REF.py` |
+| **已发 2 柜** | REDACTED-REF 装货单 + 算法复算 | 脚本与料单不在仓库 |
 | 3D 用柜 | 当量外廓 can_fit，可与 N0 略不同 | 同一 demo 产物 JSON |
 
 **禁止说：**「我们把 15 柜优化成 2 柜、省了 13 柜运力。」  
