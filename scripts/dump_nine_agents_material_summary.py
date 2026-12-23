@@ -3,7 +3,7 @@
 Material_Summary → 估算材料 → 9 智能体逐步跑通（主控…可视化…finalize）。
 
 用法:
-  python scripts/dump_nine_agents_material_summary.py --xlsx "C:/.../Material_Summary (3).xlsx"
+  python scripts/dump_nine_agents_material_summary.py --xlsx "C:/.../Material_Summary.xlsx"
   python scripts/dump_nine_agents_material_summary.py --xlsx <xlsx> --container 40HQ --max-containers 6
 """
 

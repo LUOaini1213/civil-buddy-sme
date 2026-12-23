@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-一键生成仿真材料（假设材料，用于回归/演示，不依赖 A: 真实 Excel）。
+一键生成仿真材料（假设材料，用于回归/演示，不依赖真实 Excel）。
 
 输出：
   test/sim_materials/<case_id>/materials.json

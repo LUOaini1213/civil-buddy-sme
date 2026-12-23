@@ -18,7 +18,7 @@
 
 ```bash
 pip install -r requirements.txt
-python scripts/demo_vmu1_site.py --with-shipped
+python scripts/demo_vmu1_site.py
 ```
 
 | 看什么 | 期望 |

@@ -18,7 +18,7 @@ print(kb["version"], list(kb["box_types"].keys()))
 环境变量（可选）：
 
 ```bash
-set PACKING_KB_PATH=E:\REDACTED-PATH\knowledge\packing_knowledge_base.json
+set PACKING_KB_PATH=path\to\civil-buddy\knowledge\packing_knowledge_base.json
 ```
 
 ## 已接入代码

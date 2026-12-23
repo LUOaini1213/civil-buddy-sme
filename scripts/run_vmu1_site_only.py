@@ -19,7 +19,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-POR_DIR = Path(os.environ.get("PACKING_POR_DIR") or ROOT / "output" / "private_por")
+POR_DIR = Path(os.environ.get("PACKING_POR_DIR") or ROOT / "output" / "por")
 VMU_DIR = POR_DIR / "VMU"
 SHIPPED_DIR = POR_DIR / "已发货"
 SITE_XLSX = VMU_DIR / "Material_Summary_VMU送工地.xlsx"
@@ -93,7 +93,7 @@ def is_vmu1(row: Dict[str, Any]) -> bool:
     batch = _s(row.get("施工批次")) + " " + _s(row.get("项目描述")) + " " + _s(
         row.get("訂貨單/加工圖號")
     )
-    return "VMU-0001" in batch or "REDACTED-CODE" in batch.upper() or "VMU1" in batch.upper()
+    return "VMU-0001" in batch or "VMU1" in batch.upper()
 
 
 def shipped_por_keys() -> set:
@@ -102,9 +102,9 @@ def shipped_por_keys() -> set:
         return keys
     for p in SHIPPED_DIR.rglob("*"):
         name = p.name.upper()
-        if "VMU" not in name and "REDACTED-CODE" not in name:
+        if "VMU" not in name:
             continue
-        # 提取 POR 号片段 FAC0011 / REDACTED-REF 等
+        # 提取 POR 号片段（三个字母 + 四位数字）
         import re
 
         for m in re.findall(
@@ -129,7 +129,7 @@ def row_looks_shipped(row: Dict[str, Any], shipped: set) -> bool:
 def to_materials(rows: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """
     将工地剩余量转为「可拼柜材料行」。
-    大票铁件/铝板等按「装木箱/铁架当量」折算，避免 1998 件铁件被当成 1998 个大件虚增柜数。
+    大票铁件/铝板等按「装木箱/铁架当量」折算，避免上千件小铁件被当成上千个大件虚增柜数。
     """
     mats: List[Dict[str, Any]] = []
     skipped: List[Dict[str, Any]] = []
@@ -156,7 +156,7 @@ def to_materials(rows: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List
         # —— 按 POR/物料组：件数 → 标准箱当量 + 当量外廓/单重 ——
         # 目标：与现场「若干件合一铁架/木箱」一致，而不是 1 件 1 箱
         if "BBF" in pu or "紧固件" in group or "螺丝" in group or "螺栓" in group:
-            # 贴装货单：五金多箱合并，减少碎箱占底面
+            # 五金多箱合并，减少碎箱占底面
             per = 400
             units = max(1, int(round(n / per)))
             L, W, H, wt = 800.0, 600.0, 500.0, 55.0  # 稍大木箱当量
@@ -182,10 +182,9 @@ def to_materials(rows: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List
             L, W, H, wt = 2000.0, 800.0, 600.0, 45.0
             unit, suffix = "吊具", ""
         elif "FST" in pu or "铁件" in group:
-            # 对照 REDACTED-REF 装货单：1.1m 为主、2m/4m 点缀；合箱更密贴近现场
+            # 1.1m 架为主、2m/4m 点缀
             per = 100
             units = max(1, int(round(n / per)))
-            # 装货单 1 柜大量 1.1m 架；2/4m 少量
             frame_cycle = [
                 (1100.0, 1100.0, 1750.0, 80.0),
                 (1100.0, 1100.0, 1750.0, 80.0),
@@ -205,8 +204,7 @@ def to_materials(rows: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List
             unit, suffix = "不锈钢箱", f"×{per}/箱" if n >= 10 else ""
         elif "BOM0019" in pu or "瓦楞" in desc:
             # 密装：半柜宽+可叠高，减少架数，便于 1 柜与铁件拼满
-            # 旧：80件/架 × 2400×1200×500 → 9 架常挤出第 2 柜
-            # 新：140件/架 × 2200×1100×1100 → ~5 架，双排+可上二层
+            # 140 件/架 × 2200×1100×1100，双排、可上二层
             per = 140
             units = max(1, int(round(n / per)))
             L, W, H, wt = 2200.0, 1100.0, 1100.0, 140 * 8.0
@@ -500,9 +498,9 @@ def run_pack(mats: List[Dict[str, Any]], container: str = "40HQ") -> Dict[str, A
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     if not SITE_XLSX.exists():
-        # 工地 Excel 不在本机时：跳过而非 fail（CI / 无 A: 盘）。有文件时仍硬跑。
+        # 工地 Excel 不在本机时：跳过而非 fail（CI / 没有设 PACKING_POR_DIR）。有文件时仍硬跑。
         print("SKIP vmu1_site_only: site workbook not found:", SITE_XLSX)
-        print("HINT: mount job drive or pass local xlsx; precommit --quick skips this script.")
+        print("HINT: set PACKING_POR_DIR to the folder that holds VMU/; precommit --quick skips this script.")
         return 0
 
     rows = load_site_rows(SITE_XLSX)
@@ -587,7 +585,7 @@ def main() -> int:
     md = [
         "# VMU1 送工地装柜（柜型按 COSCO 40HQ 铭牌）",
         "",
-        "## 柜型参数（你提供的 COSCO 铭牌）",
+        "## 柜型参数（COSCO 铭牌）",
         "",
         "| 项 | 铭牌 | 程序采用 |",
         "|---|---:|---:|",
@@ -633,7 +631,7 @@ def main() -> int:
             else ""
         )
         + "；  ",
-        f"> 与历史装货单 2 柜同量级；后续可通过贴近装货单的合箱把 3D 往 N0 收。",
+        "> 后续可通过更密的合箱把 3D 往 N0 收。",
         "",
     ]
     if gap.get("unpacked_by_type"):
@@ -674,16 +672,13 @@ def main() -> int:
             "",
             "## 未纳入",
             "",
-            "- **送工厂**全部（FAC0008/BAL/BGL/FAC0007 等）— 不在本次范围",
-            "- **VMU02/03/04** 送工地行（本表有，但领导只问 VMU1）",
-            "- 已到=未到=0 的空量行（BBF0006/BOM0013/BSS0010 等）",
+            "- 送工厂的行、VMU1 以外的批次、已到=未到=0 的空量行",
             "",
             "## 说明",
             "",
             "1. **订柜 N0 ≠ 3D 建议柜数**：前者给订舱，后者是当前当量外廓的摆柜上界。",
-            "2. 件数→当量箱：铁件约 100 件/架（1.1m 为主混型）、铝板约 40 片/架、紧固件约 400 件/箱（贴装货单加密）。",
-            "3. 若 **REDACTED-REF / FAC0011** 已部分发运，请用真实剩余件数替换后重跑。",
-            "4. 正式订柜前对照提料单尺寸与已发货装货单再校一版。",
+            "2. 件数→当量箱：铁件约 100 件/架（1.1m 为主混型）、铝板约 40 片/架、紧固件约 400 件/箱（估算）。",
+            "3. 正式订柜前对照提料单尺寸与已发货装货单再校一版。",
             "",
             f"产物：`{outj}`  /  `{xlsx}`",
         ]

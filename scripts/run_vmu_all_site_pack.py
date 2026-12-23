@@ -35,11 +35,11 @@ def batch_tag(row: Dict[str, Any]) -> str:
         + " "
         + site._s(row.get("訂貨單/加工圖號"))
     ).upper()
-    # POR 号最可靠：REDACTED-CODE-VMU-0001-...
+    # 批次号最可靠：VMU-0001 ...
     for i, tag in enumerate(VMU_TAGS, 1):
         if f"VMU-000{i}" in text or f"VMU000{i}" in text.replace("-", ""):
             return tag
-    if "REDACTED-CODE" in text or "VMU-01" in text:
+    if "VMU-01" in text:
         return "VMU1"
     if "VMU02" in text:
         return "VMU2"

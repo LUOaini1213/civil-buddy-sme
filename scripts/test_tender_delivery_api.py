@@ -146,7 +146,7 @@ def main() -> int:
     assert plan.get("can_fit") == ps.get("can_fit"), (plan.get("can_fit"), ps.get("can_fit"))
     assert plan.get("xyz") == "UNSPECIFIED"
     assert "Harbourline Facade" in bb
-    assert "REDACTED-CLIENT" not in bb
+    assert "REDACTED" not in bb
     # dedicated bidbook endpoint
     rb = client.post("/api/tender/bidbook", json={"text": SAMPLE, "run_delivery": False})
     assert rb.status_code == 200, rb.text

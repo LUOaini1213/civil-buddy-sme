@@ -21,7 +21,7 @@ from packing_assistant.tools.packing import run_packing
 
 
 def _case_mixed_realistic() -> List[Dict[str, Any]]:
-    """贴近REDACTED-CLIENT：长短混 + 小件（与 build_steel_test_set.syn_mixed_realistic 一致）。"""
+    """长短混 + 小件（与 build_steel_test_set.syn_mixed_realistic 一致）。"""
 
     def M(name, q, w, L, W, H, note=""):
         return {

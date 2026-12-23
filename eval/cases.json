@@ -2,7 +2,7 @@
   {
     "id": "demo_fallback_3_materials",
     "description": "无结构化输入时回退演示材料，合箱后可装 40HQ，且含结构计算",
-    "raw_input": "演示：REDACTED-PROJECT钢结构件装箱拼柜",
+    "raw_input": "演示：示例项目钢结构件装箱拼柜",
     "container_type": "40HQ",
     "expect": {
       "min_boxes": 1,

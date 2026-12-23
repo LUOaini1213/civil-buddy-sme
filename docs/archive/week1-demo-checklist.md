@@ -10,7 +10,7 @@
 
 ```bash
 # 演示主路径（推荐）
-python scripts/demo_vmu1_site.py --with-shipped
+python scripts/demo_vmu1_site.py
 
 # 提交前必跑
 python scripts/run_precommit_tests.py
@@ -30,14 +30,14 @@ python scripts/run_precommit_tests.py --quick
 | 人 | 待办 | 完成标准 |
 |----|------|----------|
 | 队长 | 确认 `demo_vmu1_site.py` / `run_precommit_tests.py` 进主分支；README 半页入口 | 干净目录能跑通 |
-| A | 确认 A: 工地 Excel 路径或文档写清缺失时的提示 | site-only 有明确 MISSING 信息 |
+| A | 确认工地 Excel 路径（环境变量 `PACKING_POR_DIR`）或文档写清缺失时的提示 | site-only 有明确 MISSING 信息 |
 | B | 确认输出 MD/JSON 字段：N0、3D、双率 | 打开 latest/README 能念 30 秒结论 |
 
 ### Day 2 · 标准产物包
 
 | 人 | 待办 |
 |----|------|
-| 队长 | 统一口径表：订柜 N0 vs 3D vs 已发 2 柜对照 |
+| 队长 | 统一口径表：订柜 N0 vs 3D |
 | A | 材料/当量箱输入可解释（填充分/混型一句） |
 | B | 收集 2～3 张图：架构示意、15→2 对比表、侧视/三视 |
 

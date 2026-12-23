@@ -189,7 +189,7 @@ def run_full() -> dict:
     print("4) run_pipeline auto_confirm（含 LLM 若可用）")
     t0 = time.time()
     full = run_pipeline(
-        "演示：REDACTED-PROJECT钢结构件",
+        "演示：示例项目钢结构件",
         container_type="40HQ",
         enable_auto_confirm=True,
     )

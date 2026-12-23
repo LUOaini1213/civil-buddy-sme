@@ -11,7 +11,7 @@ status: active
 ---
 # T9 · 幕墙 SME 成箱→HITL→拼柜（成功）
 
-**Goal**：REDACTED-VENDOR 类项目物料（铁架/玻璃备注）经 Team A 成箱与非标检验，人确认后 Team B 拼柜，tools 出柜数与坐标。
+**Goal**：幕墙项目物料（铁架/玻璃备注）经 Team A 成箱与非标检验，人确认后 Team B 拼柜，tools 出柜数与坐标。
 
 ## steps
 

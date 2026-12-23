@@ -79,7 +79,7 @@
 | **P0 导出** | `export_pack.py` · POR+绑扎 xlsx · `POST /api/export/shipment` |
 | **P0 eval** | `eval_harness.py` · tiny/20t · `scripts/eval_harness_cli.py` · CI |
 | **P1 replan 日志** | `replan_log.py` → `output/runs/<id>/replan_log.json` |
-| **P1 场景示例 preset** | `business_presets.py` · 仅示例（锁1柜/锁2柜/满载）· `/api/business-presets`；单柜/工厂会里案不写死为产品业务 |
+| **P1 场景示例 preset** | `business_presets.py` · 仅示例（锁1柜/锁2柜/满载）· `/api/business-presets`；具体票次不写死为产品业务 |
 
 ## v0.6.0 · 大 Team ⊃ A/B + NL IntentSpec（完整架构重构）
 
@@ -207,16 +207,12 @@
 
 冒烟：`python scripts/test_agent_auto_mode.py`
 
-## v0.5.x · 会里装柜（单柜票 + 工厂票）
+## v0.5.x · 密装与锁柜
 
 | 项 | 说明 |
 |----|------|
-| 瓦楞 BOM0019 密装 | `2200×1100×1100` ×140件/架；1 柜可装全量密装架+铁件拼柜 |
+| 瓦楞板密装架 | 外廓 `2200×1100×1100`，可与铁件拼柜 |
 | `lock_max_containers` | replan 预算锁柜：不加柜，改密装/叠高/`cog_rebalance` |
-| 单柜票实测 | 外廓 **51%** / 重量 **68%** / can_fit（相对旧 39%/55% 提升） |
-| 工厂第一批 | 贪心 + 2 柜 fit 试装；重料子集常 **1 柜重量~72%**，预算 2 柜留余量 |
-
-产物：`output/meeting_aug_ship/agent_viz/`
 
 ## v0.5.x · LNS / 配额 / 横偏
 

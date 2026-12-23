@@ -526,7 +526,7 @@ def try_convert_pdf(docx_path: Path) -> Path | None:
 
 def build_supplement_zip(doc1: Path, doc2: Path, pdf1: Path | None, pdf2: Path | None) -> Path:
     zpath = OUT / "04-补充资料-packing-agent-supplement.zip"
-    root = Path(r"E:\REDACTED-PATH")
+    root = Path(__file__).resolve().parents[2]
     files = [
         pdf1,
         pdf2,
