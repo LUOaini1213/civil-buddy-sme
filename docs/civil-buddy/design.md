@@ -1121,7 +1121,7 @@ V1 采用其执行模型（inline）。并行后续可选。
 - `C:\Users\you\.grok\bundled\skills\pptx\SKILL.md`
 - `C:\Users\you\.grok\bundled\skills\pdf\SKILL.md`
 - `C:\Users\you\.grok\workflows\teams-requirements-audit.rhai`
-- `D:\layout\LINE5_SITE_README.md`（只读）
+- `D:\layout` 下的项目说明（只读）
 - `C:\Users\you\.grok\config.toml`（`permission_mode = "always-approve"`，`default = grok-4.6`；实施只追加 `[skills] paths`）
 - `C:\Users\you\.grok\docs\user-guide\07-mcp-servers.md`（V2 只读 MCP 配置面）
 

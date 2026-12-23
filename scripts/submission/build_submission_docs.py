@@ -2,6 +2,7 @@
 """Fill competition submission docx from official templates — polished typography."""
 from __future__ import annotations
 
+import os
 import shutil
 import zipfile
 from pathlib import Path
@@ -14,6 +15,8 @@ from docx.shared import Pt, RGBColor, Twips
 
 OUT = Path(__file__).resolve().parent
 OUT.mkdir(parents=True, exist_ok=True)
+# 官方模板不在仓库里：放进一个目录，用 SUBMISSION_TEMPLATE_DIR 指过去
+TEMPLATES = Path(os.environ.get("SUBMISSION_TEMPLATE_DIR") or OUT)
 
 TITLE = "装箱拼柜 Agent 工作台 · packing-agent"
 REPO = "https://github.com/LUOaini1213/packing-agent"
@@ -146,7 +149,7 @@ def style_heading_para(p, level: int = 1) -> None:
 
 
 def build_shuoming() -> Path:
-    src = Path(r"C:\Users\wenjie.luo\Downloads\说明文档模版.docx")
+    src = TEMPLATES / "说明文档模版.docx"
     dst = OUT / "01-说明文档-装箱拼柜Agent工作台.docx"
     shutil.copy2(src, dst)
     doc = Document(str(dst))
@@ -329,7 +332,7 @@ def build_shuoming() -> Path:
 
 
 def build_resume() -> Path:
-    src = Path(r"C:\Users\wenjie.luo\Downloads\人机协同履历表模板.docx")
+    src = TEMPLATES / "人机协同履历表模板.docx"
     dst = OUT / "03-人机协同履历表-packing-agent.docx"
     shutil.copy2(src, dst)
     doc = Document(str(dst))

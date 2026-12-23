@@ -29,9 +29,9 @@ stay with people (`[TO FILL]`); nothing is booked or submitted.
 
 > This repository is the NUS-ISS "Show Me Your Agents" 2026 SME-track entry of Team Mintang
 > (PJ2U63AF). The pilot partner is not named here. **Every demo input is SYNTHETIC**
-> ([examples/facade-demo](examples/facade-demo/README.md)); no contractor's document or number is in
-> this repository. The team placed 3rd in the SME Category of the NUS-ISS Show Me Your Agents
-> Hackathon 2026. The organiser's prize notification (2026-11-02) is recorded in
+> ([examples/facade-demo](examples/facade-demo/README.md)); no contractor's document is in this
+> repository, and the façade demo uses no contractor's number. The team placed 3rd in the SME Category
+> of the NUS-ISS Show Me Your Agents Hackathon 2026. The organiser's prize notification (2026-11-02) is recorded in
 > [docs/awards/nus-iss-smya-2026-prize-notification.md](docs/awards/nus-iss-smya-2026-prize-notification.md).
 
 **Submitted version.** The version submitted for NUS-ISS shortlisting is release

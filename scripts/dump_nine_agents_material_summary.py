@@ -3,9 +3,8 @@
 Material_Summary → 估算材料 → 9 智能体逐步跑通（主控…可视化…finalize）。
 
 用法:
-  python scripts/dump_nine_agents_material_summary.py
   python scripts/dump_nine_agents_material_summary.py --xlsx "C:/.../Material_Summary (3).xlsx"
-  python scripts/dump_nine_agents_material_summary.py --container 40HQ --max-containers 6
+  python scripts/dump_nine_agents_material_summary.py --xlsx <xlsx> --container 40HQ --max-containers 6
 """
 
 from __future__ import annotations
@@ -315,7 +314,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--xlsx",
-        default=r"C:\Users\wenjie.luo\Downloads\Material_Summary (3).xlsx",
+        required=True,
+        help="Material_Summary 工作簿的路径（不在仓库里）",
     )
     ap.add_argument("--container", default="40HQ")
     ap.add_argument("--max-containers", type=int, default=6)
