@@ -126,8 +126,9 @@ Enforced in code, not in prompts; shipped as the security baseline (pull request
 [civil-buddy](https://github.com/LUOaini1213/civil-buddy/pull/61), merge commit `d3ada11`):
 
 1. **Code computes the numbers.** Container counts, masses, coordinates and clause figures come from
-   deterministic tools. A model (optional, any OpenAI-compatible endpoint) may route and phrase, but its
-   text never reaches a deliverable.
+   deterministic tools. A model (optional, any OpenAI-compatible endpoint) may route and phrase; its
+   text does not enter a post's own draft. It reaches a document in two places, both labelled as the model's: a sheet of
+   remarks in the tender check, and changes proposed in a copy of a document on the Rust workbench's Agent page.
 2. **The model never approves.** A program cannot approve by sending a flag: the Python MCP server
    neither offers nor accepts one, and the web apps refuse a `true` boolean. In civil-buddy's own model
    loop the model's tools have no confirm field, and a copied sentence is replaced.

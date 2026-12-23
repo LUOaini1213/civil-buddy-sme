@@ -64,7 +64,7 @@ submit_blocked=true  secret_leak=false  禁止：可以投标 / 可以开工
 
 </details>
 
-**是什么** — 装箱引擎 `pack-ship` 做了 128 次评测，招标解析、招标与投标响应比对、招标↔装柜联动等也各有可复跑的检查；其余岗位是 SOP 技能，深度见下表，不是 66 个引擎。工作台覆盖土木 / 施工 / 投标 16 大类。每岗一份 `SKILL.md` 按 SOP 出稿；**硬数字（坐标、柜数、单价）只由确定性工具算**，模型负责路由和讲解，成稿由程序按该岗的栏目写；`workbench/seed.json` 里的 19 个高风险岗（结构、岩土、安全交底等）写盘前**须持证人员打出确认句**。投标三岗（bid-parse / bid-tech / bid-compliance）是低风险岗，不问确认句，但成稿一律 `submit_blocked=true`，资格和否决条款逐行留给人。产出是内部讨论草稿，不是签认件。CI 每次提交只跑 2 lane × 1 round 离线切片，128 次全量评测是另一次留档复跑。CAD、施工计划和箱单台账是预览工具，不是签认模型。
+**是什么** — 装箱引擎 `pack-ship` 做了 128 次评测，招标解析、招标与投标响应比对、招标↔装柜联动等也各有可复跑的检查；其余岗位是 SOP 技能，深度见下表，不是 66 个引擎。工作台覆盖土木 / 施工 / 投标 16 大类。每岗一份 `SKILL.md` 按 SOP 出稿；**坐标和柜数只由确定性工具算**；单价不算，只抄用户给的报价，没有就写 TBD 或 UNSPECIFIED。模型负责路由和讲解，成稿由程序按该岗的栏目写；这些岗里，模型自己写的字只进两种文档，都标明出自模型：招标核对里的「模型意见」附页，和 Rust 工作台 Agent 页上它对文档副本提出的修改。`workbench/seed.json` 里的 19 个高风险岗（结构、岩土、安全交底等）写盘前**须有人键入确认句**，程序不核对键入的人是否持证（例外：终端里操作者自己的 `civil exec --confirm` 开关）。投标三岗（bid-parse / bid-tech / bid-compliance）是低风险岗，不需要确认句；每份成稿开头都写明只供内部讨论，资格和否决条款逐行留给人。产出是内部讨论草稿，不是签认件。CI 每次提交只跑 2 lane × 1 round 离线切片，128 次全量评测是另一次留档复跑。CAD、施工计划和箱单台账是预览工具，不是签认模型。
 
 **给谁用** — 物机 / 物流 / 投标岗的日常起草与装柜计算。装箱引擎 pack-ship 是其中一岗，也是前身独立仓 `packing-agent`（已并入本仓，旧链接自动跳转）。
 
@@ -182,7 +182,7 @@ python scripts/eval_workteams_cli.py --tiny-only      # steps vs llm 影子评�
 
 | 变量 | 说明 |
 |------|------|
-| `CIVIL_API_KEY` / `OPENAI_API_KEY` / `DEEPSEEK_API_KEY` | 成稿用的 Chat Completions Key（自选；DeepSeek 可选） |
+| `CIVIL_API_KEY` / `OPENAI_API_KEY` / `DEEPSEEK_API_KEY` | 模型问答、模型模式和 Agent 页用的 Chat Completions Key（自选；DeepSeek 可选）；岗位出稿不需要 Key |
 | `CIVIL_API_BASE` / `OPENAI_BASE_URL` | 兼容网关，例 `https://api.openai.com/v1` |
 | `CIVIL_MODEL` / `LLM_MODEL` | 模型名，须与网关一致 |
 | `CIVIL_TOKEN` | 访问口令：工作台与网关共用；设了之后每个 API 路由都要口令（本机也要）；没设口令监听非本机地址会拒绝启动 |

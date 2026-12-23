@@ -23,7 +23,7 @@ python serve.py            # 读 .env 里的 CIVIL_HOST / CIVIL_PORT；等价于
 3. 成稿期间锁屏 / 切后台 / 断网回来：服务端继续跑完（`CIVIL_DETACHED_TURN_SECONDS`，默认 600 s 内），页面回来后从 `GET /api/sessions/{sid}` 拉回结果。只有点「停止」才真的取消。
 4. 模型慢：`CIVIL_LLM_READ_TIMEOUT`（两段输出之间最长等多久，默认 180 s）、`CIVIL_LLM_CONNECT_TIMEOUT`（默认 15 s）。
 
-高风险专家（施工方案、危大、交底、结构）写盘前勾选确认句。
+高风险岗共 19 个（施工方案、危大、交底、结构等），写盘前须在确认框键入确认句。
 
 经营投标三岗与装箱主线共用 `packing_assistant.tools.tender_parse`：
 
@@ -47,6 +47,6 @@ python serve.py            # 读 .env 里的 CIVIL_HOST / CIVIL_PORT；等价于
 
 1. 不点专家，问「栏杆一般多高」→ 普通闲聊，会声明不是专家稿。
 2. 点「危大识别」，问临边要不要论证。
-3. 勾选确认后点「施工方案」，出 11 章讨论提纲。
+3. 键入确认句后点「施工方案」，出 11 章讨论提纲。
 4. 再点「工友白话」，同一任务出口播稿。
 5. 右侧应出现 **私库 / 大类 / 公司** 三层引用。

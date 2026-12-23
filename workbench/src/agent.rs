@@ -382,7 +382,7 @@ pub fn detect_jurisdiction(blob: &str) -> &'static str {
     } else if blob.contains("JGJ") || blob.contains("住建") || blob.contains("国标") {
         "CN"
     } else {
-        "SG"
+        "UNSPECIFIED"
     }
 }
 

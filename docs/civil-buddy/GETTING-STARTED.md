@@ -125,4 +125,4 @@ Host 配置样例：[mcp-host.example.toml](mcp-host.example.toml)。说明：[M
 
 ## 4. 高风险写盘
 
-确认句必须原句：`我明白，将由持证人员签认`。未勾选则 `waiting_hitl`，0 份稿。
+确认句必须原句：`我明白，将由持证人员签认`。没有键入则 `waiting_hitl`，0 份稿。
