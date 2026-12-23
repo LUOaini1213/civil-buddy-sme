@@ -60,7 +60,7 @@ def _net_kg(mats: List[Dict[str, Any]]) -> float:
         if m.get("total_weight_kg") is not None:
             s += float(m["total_weight_kg"])
         else:
-            s += float(m.get("weight_kg") or 0) * float(m.get("quantity") or m.get("qty") or 1)
+            s += float(m.get("weight_kg") or 0) * float(m.get("quantity") or m.get("数量") or m.get("qty") or 1)
     return s
 
 

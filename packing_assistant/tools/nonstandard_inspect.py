@@ -147,7 +147,7 @@ def _mat_dims(m: Dict[str, Any]) -> Tuple[float, float, float]:
 
 
 def _mat_weights(m: Dict[str, Any]) -> Tuple[float, float, int]:
-    q = max(1, int(_f(m.get("quantity") or m.get("qty") or 1, 1)))
+    q = max(1, int(_f(m.get("quantity") or m.get("数量") or m.get("qty") or 1, 1)))
     unit = _f(m.get("weight_kg") or m.get("单重_kg") or m.get("unit_weight_kg"))
     total = _f(m.get("total_weight_kg") or m.get("总重_kg"))
     if total <= 0 and unit > 0:

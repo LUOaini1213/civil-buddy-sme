@@ -69,7 +69,7 @@ def pack_via_pipeline(materials: List[Dict[str, Any]], container_type: str = "40
     """全流程（会先打木箱/铁架）— 用于对照「普货纸箱 vs 钢结构路径」。"""
     from packing_assistant.harness import run_pipeline
 
-    net = sum(float(m.get("total_weight_kg") or m.get("weight_kg") or 0) * float(m.get("quantity") or 1) for m in materials)
+    net = sum(float(m.get("total_weight_kg") or m.get("weight_kg") or 0) * float(m.get("quantity") or m.get("数量") or m.get("qty") or 1) for m in materials)
     # materials 已含 total
     max_c = min(max(int(net / 18000) + 1, 1), 8)
     t0 = time.time()

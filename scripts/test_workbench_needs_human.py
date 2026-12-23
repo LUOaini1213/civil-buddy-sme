@@ -143,6 +143,34 @@ def test_pipeline_refuses_unmarked_array_rows() -> None:
     assert by_key["qty"] == by_key["数量"] == by_key["quantity"] != recommend_container(materials=[cube]), by_key
 
 
+def test_every_reader_of_raw_rows_takes_the_same_three_keys() -> None:
+    """qty / quantity / 数量 是同一个意思；逐个函数比，任何一处退回去都会在这里失败。"""
+    from packing_assistant.adapters import material_quantity
+    from packing_assistant.tools.cargo_feasibility import check_cargo_feasibility
+    from packing_assistant.tools.container_select import _est_from_materials
+    from packing_assistant.tools.nonstandard_inspect import _mat_weights
+    from packing_assistant.tools.volume_estimate import estimate_containers, pack_effective_m3, piece_solid_m3
+
+    heavy = {"id": "H", "name": "件", "weight_kg": 30000, "length_mm": 1000, "width_mm": 1000, "height_mm": 1000}
+    readers = {
+        "material_quantity": material_quantity,
+        "_normalize_llm_materials": lambda m: _normalize_llm_materials([m])[0]["quantity"],
+        "_est_from_materials": lambda m: _est_from_materials([m])["net_kg"],
+        "piece_solid_m3": lambda m: piece_solid_m3([m]),
+        "pack_effective_m3": lambda m: pack_effective_m3([m])["piece_solid_m3"],
+        "estimate_containers": lambda m: estimate_containers(materials=[m], container_type="40HQ")["containers_by_weight"],
+        "check_cargo_feasibility": lambda m: check_cargo_feasibility(materials=[m])["over_payload_materials"][0]["qty"],
+        "_mat_weights": lambda m: _mat_weights(m)[1:],
+    }
+    for name, read in readers.items():
+        got = {key: read({**heavy, key: 6}) for key in ("quantity", "数量", "qty")}
+        assert got["qty"] == got["数量"] == got["quantity"] != read(heavy), (name, got)
+    for bad in ("abc", 2.5, 0, -3):  # 读不出的件数在三个键下都交给人
+        for key in ("quantity", "数量", "qty"):
+            assert _normalize_llm_materials([{**heavy, key: bad}])[0]["quantity"] == 0, (key, bad)
+            assert [r["reason"] for r in rows_blocking_plan([{**heavy, key: bad}])] == ["invalid_quantity"], (key, bad)
+
+
 def test_missing_weight_is_asked_about_too() -> None:
     """决定：这条路径上缺重量同样停下来问。修复前 0 kg 的行照常成箱拼柜，载重利用率与 VGM 建在零质量上。"""
     sid = _sid()
@@ -334,6 +362,7 @@ def main() -> int:
         test_upload_asks_and_does_not_store,
         test_pipeline_refuses_marked_rows_even_if_the_client_posts_them,
         test_pipeline_refuses_unmarked_array_rows,
+        test_every_reader_of_raw_rows_takes_the_same_three_keys,
         test_missing_weight_is_asked_about_too,
         test_missing_dimensions_block_is_unchanged,
         test_corrected_table_runs_the_written_counts,

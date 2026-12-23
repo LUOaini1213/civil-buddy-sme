@@ -64,7 +64,7 @@ def load_materials_xlsx(path: Path) -> List[Dict[str, Any]]:
         name = d.get("name") or d.get("名称")
         if not name:
             continue
-        qty = int(float(d.get("quantity") or d.get("数量") or 1))
+        qty = int(float(d.get("quantity") or d.get("数量") or d.get("qty") or 1))
         wt = float(d.get("weight_kg") or d.get("单重") or 0)
         tw = float(d.get("total_weight_kg") or 0) or wt * qty
         mats.append(
@@ -234,7 +234,7 @@ th,td{{border:1px solid #2a3a52;padding:6px}} th{{background:#1a2332;color:#93c5
 .fail{{color:#fca5a5}} .note{{background:#1e293b;padding:12px;border-radius:8px}}
 </style></head><body>
 <h1>钢结构 Excel 测试集跑批 ok={summary['ok']} fail={summary['fail']}</h1>
-<div class="note">数据来自REDACTED-CLIENT项目 Excel 拆分 + 合成用例（非网上通用装箱单模板）。路径：材料→铁架箱型→40HQ 拼柜。</div>
+<div class="note">数据是合成用例。路径：材料→铁架箱型→40HQ 拼柜。</div>
 <table><thead><tr>
 <th>文件</th><th>材料</th><th>净重kg</th><th>箱数</th><th>can_fit</th><th>用柜</th>
 <th>容积率</th><th>最满柜</th><th>重量率</th><th>风险</th><th>箱型</th>

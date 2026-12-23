@@ -208,7 +208,8 @@ jobs:
       - name: Fan-out evaluation archive matches the README numbers
         run: |
           python scripts/render_eval_table.py --check README.md
-          python scripts/render_eval_table.py --check README.zh.md
+          python scripts/render_eval_table.py --check README.zh.md --check-quotes docs/eval/fanout16x8-2026-09-02/README.md docs/civil-buddy/prd-pack-ship.md
+          python scripts/test_render_eval_table.py
       - name: P0 cog t80 (if materials present)
         run: |
           if [ -f test/sim_materials/t80_random_mixed_s20260729/materials.json ]; then

@@ -192,7 +192,7 @@ Each figure comes from a command in this repository, run offline with no key.
 | Link behaviour pinned by tests | Includes tenders that must *not* read as covered (a plan that does not fit, a 6,000 kg limit, size-only or negated container clauses, open-top / flat-rack types); current counts are printed by the command | `python scripts/test_tender_packing_link.py` |
 | English request routing, blind held-out set | `heldout_en2`: 28 sentences, accuracy 0.786, **0 false runs** (all 6 misses fall back to chat). The two other English sets are not blind and are not quoted | `python scripts/test_english_intents.py --score` |
 | Chinese request routing, held-out | `heldout2`: 18 sentences, accuracy 1.000, 0 false runs | `python scripts/eval_task_intent.py --check` |
-| Packing fan-out evaluation (128 runs) | All 128 runs completed, but only **71 of 128** produced a plan that fits; 57 returned `can_fit=False` to a person. 84 runs ended in `need_revision`, 27 of them with a plan that fits. The cargo is 16 variants of two small public samples, **one piece per cargo row** (2 to 7 crates), not the listed quantities: on the 4-row sample 64 of 64 runs fit, on the 7-row sample 7 of 64 | `python scripts/render_eval_table.py` |
+| Packing fan-out evaluation (128 runs) | All 128 runs completed, but only **71 of 128** produced a plan that fits: 64 of 64 on the 4-row sample and 7 of 64 on the 7-row one. The other 57 return `can_fit=False` to a person; 84 runs ended in `need_revision`, 27 of them with a plan that fits. Each run loads **one piece per cargo row**, not the listed quantities (2 to 7 crates). The input is 16 cargo variants of 2 public D-Wave 3D-BPP samples, 64 distinct inputs, 5 distinct outcomes | `python scripts/render_eval_table.py` |
 | Tools | 82 registered tools (71 write), each with JSON Schema input and output contracts; MCP scopes of 11 / 8 / 9 / 13 tools | `scripts/check_project.py` checks `tool-contracts` |
 | Release gate | Current offline checks, with separate full HTTP and Rust checks | `python scripts/check_project.py --list`; `npm run check`; `npm run check:full` |
 
@@ -205,7 +205,7 @@ In English: 128 runs (16 lanes × 8 rounds), re-run on 2026-09-02, 128/128 PASS,
 the pipeline finished and returned a container count and `can_fit`; `can_fit=True` in 71 of 128. Until 2026-12-24 the
 packing pipeline read a JSON row that gave its count as `qty` as one piece, and the evaluation feeds `qty`; the
 pipeline now reads it, and the script states one piece per row so that a re-run repeats the archive. The full run
-with the real quantities has not been made.
+with the listed quantities has not been made.
 Archive: [docs/eval/fanout16x8-2026-09-02](docs/eval/fanout16x8-2026-09-02/README.md).
 
 What we do **not** claim: results on real tender PDFs (archived first-run scores only; the files are
