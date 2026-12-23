@@ -37,7 +37,7 @@
     },
     {
       "name": "sample_data_1.txt",
-      "path": "C:\\Users\\you\\civil-buddy\\data\\external\\sample_data_1.txt",
+      "path": "data/external/sample_data_1.txt",
       "ok": true,
       "bytes": 349,
       "url": "data/external cache",
@@ -45,7 +45,7 @@
     },
     {
       "name": "sample_data_2.txt",
-      "path": "C:\\Users\\you\\civil-buddy\\data\\external\\sample_data_2.txt",
+      "path": "data/external/sample_data_2.txt",
       "ok": true,
       "bytes": 486,
       "url": "data/external cache",

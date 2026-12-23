@@ -5,6 +5,8 @@
 """
 from __future__ import annotations
 
+import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -54,6 +56,10 @@ QUOTING_CHANGES = [
 
 
 def main() -> int:
+    meta = json.loads(ev.DEFAULT_RUN.with_name("fetch_meta.json").read_text(encoding="utf-8"))
+    for item in meta["items"]:  # the archive note says every path is relative to the repository
+        assert not re.match(r"[A-Za-z]:|[\\/]", item["path"]) and (ROOT / item["path"]).is_file(), item["path"]
+
     s = ev.summary(ev.load())
     s.update(ev.diversity(ev.load(), ev.DEFAULT_RUN.with_name("fetch_meta.json")))
     assert s["pieces_per_row"] == [1], s["pieces_per_row"]

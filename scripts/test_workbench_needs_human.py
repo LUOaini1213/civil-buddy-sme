@@ -141,6 +141,12 @@ def test_pipeline_refuses_unmarked_array_rows() -> None:
     cube = {"id": "C", "name": "件", "weight_kg": 100, "length_mm": 1000, "width_mm": 1000, "height_mm": 1000}
     by_key = {key: recommend_container(materials=[{**cube, key: 6}]) for key in ("quantity", "数量", "qty")}
     assert by_key["qty"] == by_key["数量"] == by_key["quantity"] != recommend_container(materials=[cube]), by_key
+    # 选柜型在解析之前：文本写的件数（"6.0"）照样算得出，读不出的（"6 pcs"）只问人，都不留 Python 异常原文
+    for key in ("quantity", "数量", "qty"):
+        assert recommend_container(materials=[{**cube, key: "6.0"}]) == by_key[key], key
+        out = _pipeline([{**row, key: "6 pcs"}], _sid())
+        assert [r["reason"] for r in out["public"]["needs_human"]] == ["invalid_quantity"], (key, out["public"]["needs_human"])
+        assert not any("invalid literal" in e or "could not convert" in e for e in out["public"]["errors"]), (key, out["public"]["errors"])
 
 
 def test_every_reader_of_raw_rows_takes_the_same_three_keys() -> None:
