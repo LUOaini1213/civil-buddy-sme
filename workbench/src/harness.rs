@@ -48,10 +48,13 @@ impl Ticket {
             } else {
                 project.into()
             },
+            // Not given: read it from the request, never assume a country.
             jurisdiction: args
                 .get("jurisdiction")
                 .and_then(|v| v.as_str())
-                .unwrap_or("SG")
+                .map(str::trim)
+                .filter(|v| !v.is_empty())
+                .unwrap_or_else(|| crate::agent::detect_jurisdiction(&brief))
                 .into(),
             brief,
             path: args
@@ -538,9 +541,9 @@ pub fn fat_args(ticket: &Ticket, source: &str) -> Value {
         ("event_facts", src),
         ("event", src),
         ("package", src),
-        ("period", "2026-08"),
+        ("period", ""),
         ("material", src),
-        ("inspection_lot", "lot-1"),
+        ("inspection_lot", ""),
         ("scenario", src),
         ("site", ticket.project.as_str()),
         ("site_name", ticket.project.as_str()),
@@ -724,7 +727,7 @@ pub fn run_turn(paths: &Paths, expert: &crate::catalog::Expert, ticket: Ticket) 
             run.intent = "run".into();
             if run.reply.is_empty() {
                 run.reply = if run.hitl.pending {
-                    "HITL：高风险写盘未确认。请勾选「我明白，将由持证人员签认」后再发一次。本岗未出稿。".into()
+                    "HITL：高风险写盘未确认。请在确认框键入「我明白，将由持证人员签认」后再发一次。本岗未出稿。".into()
                 } else {
                     format!("已按 {} 岗 steps 出内部讨论草稿。submit_blocked。", expert.name)
                 };

@@ -129,8 +129,52 @@ def test_pipeline_refuses_unmarked_array_rows() -> None:
     good = _pipeline([_row(quantity="3")], _sid())
     assert [(m["id"], m["quantity"]) for m in good["public"]["materials"]] == [("R1", 3)], good["public"]["materials"]
     assert good["summary"]["boxes"] == 3 and good["public"]["needs_human"] == [], good["summary"]
-    # 不在本次范围：只写 `qty: 5` 的行在这条路径上仍按 1 件（material_parser 不读 qty，实测 1 箱）。
-    # 这里不断言它——既不把缺陷钉进 CI，也不顺手改：一改 fan-out 喂的件数就变了，见 PR 说明。
+    # 只写 `qty` 的行：此前这条路径按 1 件装（1 箱、ship_ok=True），另外几件没有任何提示。
+    row = {k: v for k, v in _row().items() if k != "quantity"}
+    alias = _pipeline([{**row, "qty": 3}], _sid())
+    assert [(m["id"], m["quantity"], m["total_weight_kg"]) for m in alias["public"]["materials"]] == \
+        [(m["id"], m["quantity"], m["total_weight_kg"]) for m in good["public"]["materials"]], alias["public"]["materials"]
+    assert alias["summary"]["boxes"] == good["summary"]["boxes"] == 3, alias["summary"]
+    # 柜型在解析之前就按原始行选：那里也要按写明的件数算（6 件 1 m³ 与 1 件选出的柜型不同）
+    from packing_assistant.tools.container_select import recommend_container
+
+    cube = {"id": "C", "name": "件", "weight_kg": 100, "length_mm": 1000, "width_mm": 1000, "height_mm": 1000}
+    by_key = {key: recommend_container(materials=[{**cube, key: 6}]) for key in ("quantity", "数量", "qty")}
+    assert by_key["qty"] == by_key["数量"] == by_key["quantity"] != recommend_container(materials=[cube]), by_key
+    # 选柜型在解析之前：文本写的件数（"6.0"）照样算得出，读不出的（"6 pcs"）只问人，都不留 Python 异常原文
+    for key in ("quantity", "数量", "qty"):
+        assert recommend_container(materials=[{**cube, key: "6.0"}]) == by_key[key], key
+        out = _pipeline([{**row, key: "6 pcs"}], _sid())
+        assert [r["reason"] for r in out["public"]["needs_human"]] == ["invalid_quantity"], (key, out["public"]["needs_human"])
+        assert not any("invalid literal" in e or "could not convert" in e for e in out["public"]["errors"]), (key, out["public"]["errors"])
+
+
+def test_every_reader_of_raw_rows_takes_the_same_three_keys() -> None:
+    """qty / quantity / 数量 是同一个意思；逐个函数比，任何一处退回去都会在这里失败。"""
+    from packing_assistant.adapters import material_quantity
+    from packing_assistant.tools.cargo_feasibility import check_cargo_feasibility
+    from packing_assistant.tools.container_select import _est_from_materials
+    from packing_assistant.tools.nonstandard_inspect import _mat_weights
+    from packing_assistant.tools.volume_estimate import estimate_containers, pack_effective_m3, piece_solid_m3
+
+    heavy = {"id": "H", "name": "件", "weight_kg": 30000, "length_mm": 1000, "width_mm": 1000, "height_mm": 1000}
+    readers = {
+        "material_quantity": material_quantity,
+        "_normalize_llm_materials": lambda m: _normalize_llm_materials([m])[0]["quantity"],
+        "_est_from_materials": lambda m: _est_from_materials([m])["net_kg"],
+        "piece_solid_m3": lambda m: piece_solid_m3([m]),
+        "pack_effective_m3": lambda m: pack_effective_m3([m])["piece_solid_m3"],
+        "estimate_containers": lambda m: estimate_containers(materials=[m], container_type="40HQ")["containers_by_weight"],
+        "check_cargo_feasibility": lambda m: check_cargo_feasibility(materials=[m])["over_payload_materials"][0]["qty"],
+        "_mat_weights": lambda m: _mat_weights(m)[1:],
+    }
+    for name, read in readers.items():
+        got = {key: read({**heavy, key: 6}) for key in ("quantity", "数量", "qty")}
+        assert got["qty"] == got["数量"] == got["quantity"] != read(heavy), (name, got)
+    for bad in ("abc", 2.5, 0, -3):  # 读不出的件数在三个键下都交给人
+        for key in ("quantity", "数量", "qty"):
+            assert _normalize_llm_materials([{**heavy, key: bad}])[0]["quantity"] == 0, (key, bad)
+            assert [r["reason"] for r in rows_blocking_plan([{**heavy, key: bad}])] == ["invalid_quantity"], (key, bad)
 
 
 def test_missing_weight_is_asked_about_too() -> None:
@@ -324,6 +368,7 @@ def main() -> int:
         test_upload_asks_and_does_not_store,
         test_pipeline_refuses_marked_rows_even_if_the_client_posts_them,
         test_pipeline_refuses_unmarked_array_rows,
+        test_every_reader_of_raw_rows_takes_the_same_three_keys,
         test_missing_weight_is_asked_about_too,
         test_missing_dimensions_block_is_unchanged,
         test_corrected_table_runs_the_written_counts,

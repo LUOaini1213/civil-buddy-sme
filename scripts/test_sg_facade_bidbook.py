@@ -56,7 +56,7 @@ def main() -> int:
     assert book["jurisdiction"] == "SG"
     assert book["language"] == "en"
     assert book["bidder"]["legal_name"] == DEMO_BIDDER["legal_name"]
-    assert "REDACTED-CLIENT" not in md
+    assert "REDACTED" not in md
     assert "DRAFT" in md and "NOT FOR" in md
     for h in REQUIRED_HEADINGS:
         assert h in md, h

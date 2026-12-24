@@ -25,25 +25,25 @@ td,th{border:1px solid #ccc;padding:6px 8px;text-align:left;font-size:14px}
 <h2>1. 装箱主路径</h2>
 <div class="row">
   <div class="box">物料表或一句话</div><span class="arrow">→</span>
-  <div class="box">意图 pack-ship</div><span class="arrow">→</span>
-  <div class="box">工具算柜数 / xyz</div>
+  <div class="box">意图 pack-ship</div>
 </div>
 <div class="row">
   <span class="arrow">分叉</span>
-  <div class="box stop">拒绝：弹出原因<br>资格 / 废标 / 不能代投标</div>
+  <div class="box stop">停：列出要补的行<br>缺重量 / 缺尺寸 / 件数读不出</div>
   <span class="arrow">或</span>
-  <div class="box">成箱方案</div><span class="arrow">→</span>
+  <div class="box">程序分箱：成箱方案<br>推荐柜型、建议柜数</div><span class="arrow">→</span>
   <div class="box hitl">人点确认 HITL</div><span class="arrow">→</span>
+  <div class="box">程序算实际柜数 / xyz</div><span class="arrow">→</span>
   <div class="box ok">拼柜 3D / 重心</div>
 </div>
-<p class="note">未确认不拼柜。高风险写盘确认句：我明白，将由持证人员签认。</p>
+<p class="note">这是装柜台页面的默认顺序，未确认不拼柜；勾选「演示自动确认」或跑 What-if 时不等确认。上传的表里，重量和尺寸都没填的行按空行跳过，不列出。在工作台对话里让装箱岗按一份装箱单装柜时没有这道确认，程序一次算完：Python 工作台只认作业文件夹里、任务中写出文件名的表，Rust 工作台认上传的表或写出的本机路径。装柜台不问确认句；下面的高风险岗要问：我明白，将由持证人员签认。物流、CAD、施工计划和工程计算页在拼柜或导出前也要键入这一句。</p>
 
 <h2>2. 工作台路径（66 岗）</h2>
 <div class="row">
   <div class="box">选岗或自然语言</div><span class="arrow">→</span>
   <div class="box">SOP / SKILL.md</div><span class="arrow">→</span>
-  <div class="box">工具算数，模型只路由</div><span class="arrow">→</span>
-  <div class="box hitl">高风险须人确认</div><span class="arrow">→</span>
+  <div class="box hitl">高风险岗：先由人键入确认句<br>没有键入就不出稿</div><span class="arrow">→</span>
+  <div class="box">程序按该岗的固定栏目出稿<br>数字抄用户给的资料或由工具算，缺的写 [A001]、UNSPECIFIED、待填或 TBD</div><span class="arrow">→</span>
   <div class="box">内部草稿</div>
 </div>
 <p class="note">16 大类 / 66 岗。草稿不是签认件，不判定可开工。</p>
@@ -56,6 +56,6 @@ td,th{border:1px solid #ccc;padding:6px 8px;text-align:left;font-size:14px}
 <tr><td>流程图 / 原型</td><td>本 HTML</td></tr>
 <tr><td>平台能力产品化</td><td>66 岗 SOP + packing 工具链</td></tr>
 </table>
-<p class="note">评测：128 次 pipeline（16×8）。仓库：github.com/LUOaini1213/civil-buddy-sme</p>
+<p class="note">评测：128 次 pipeline（16×8），每行货只装 1 件，不是清单上的件数。仓库：github.com/LUOaini1213/civil-buddy-sme</p>
 </body>
 </html>

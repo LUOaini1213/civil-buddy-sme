@@ -38,7 +38,7 @@ def _mat_net_kg(m: Dict[str, Any]) -> float:
         t = float(m.get("total_weight_kg") or 0)
         if t > 0:
             return t
-        q = float(m.get("quantity") or m.get("qty") or 1)
+        q = float(m.get("quantity") or m.get("数量") or m.get("qty") or 1)
         u = float(m.get("weight_kg") or 0)
         return u * max(q, 1)
     except Exception:
@@ -83,7 +83,7 @@ def check_cargo_feasibility(
             continue
         # 单件：若 qty>1，看 unit；若 unit 已超 cap 才算 material 级不可拆
         try:
-            q = max(1, int(float(m.get("quantity") or m.get("qty") or 1)))
+            q = max(1, int(float(m.get("quantity") or m.get("数量") or m.get("qty") or 1)))
             unit = float(m.get("weight_kg") or 0)
             total = float(m.get("total_weight_kg") or unit * q)
             if unit <= 0 and q > 0:

@@ -1,5 +1,5 @@
 {
-  "dir": "E:\\REDACTED-PATH\\test\\benchmarks",
+  "dir": "test/benchmarks",
   "cases": [
     "sample_data_1.json",
     "sample_data_2.json",
@@ -12,10 +12,9 @@
   "usage": {
     "stage2_load": "scripts/run_benchmark_cases.py",
     "convert": "scripts/convert_bpp_to_cases.py",
-    "business": "test/excel REDACTED-CLIENT真实数据"
+    "business": "test/excel（合成）"
   },
   "notes": [
-    "通用 BPP 数据只测拼柜引擎，不做结构计算当真",
-    "业务正确性仍以REDACTED-CLIENT Excel 为主"
+    "通用 BPP 数据只测拼柜引擎，不做结构计算当真"
   ]
 }

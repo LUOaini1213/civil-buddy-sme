@@ -36,7 +36,7 @@
 **会话**：{{session_id}}  
 **方案编号**：{{packing_plan_id}}  
 **生成时间**：{{generated_at}}  
-**项目**：REDACTED-PROJECT · 钢结构件  
+**项目**：示例项目 · 钢结构件  
 
 ---
 
@@ -168,7 +168,7 @@
   "session_id": "sess-001",
   "packing_plan_id": "PKG-20260724-001",
   "generated_at": "2026-07-24T15:30:00+08:00",
-  "project_name": "REDACTED-PROJECT",
+  "project_name": "示例项目",
 
   "summary": {
     "material_line_count": 12,

@@ -29,9 +29,9 @@ stay with people (`[TO FILL]`); nothing is booked or submitted.
 
 > This repository is the NUS-ISS "Show Me Your Agents" 2026 SME-track entry of Team Mintang
 > (PJ2U63AF). The pilot partner is not named here. **Every demo input is SYNTHETIC**
-> ([examples/facade-demo](examples/facade-demo/README.md)); no contractor's document or number is in
-> this repository. The team placed 3rd in the SME Category of the NUS-ISS Show Me Your Agents
-> Hackathon 2026. The organiser's prize notification (2026-11-02) is recorded in
+> ([examples/facade-demo](examples/facade-demo/README.md)); no contractor's document is in this
+> repository, and the façade demo uses no contractor's number. The team placed 3rd in the SME Category
+> of the NUS-ISS Show Me Your Agents Hackathon 2026. The organiser's prize notification (2026-11-02) is recorded in
 > [docs/awards/nus-iss-smya-2026-prize-notification.md](docs/awards/nus-iss-smya-2026-prize-notification.md).
 
 **Submitted version.** The version submitted for NUS-ISS shortlisting is release
@@ -122,12 +122,15 @@ and in §3.4 of the technical document.
 
 ## Safety model
 
-Enforced in code, not in prompts; shipped as the security baseline (pull request #61, merge commit
-`d3ada11`):
+Enforced in code, not in prompts; shipped as the security baseline (pull request #61 of the development repository
+[civil-buddy](https://github.com/LUOaini1213/civil-buddy/pull/61), merge commit `d3ada11`):
 
 1. **Code computes the numbers.** Container counts, masses, coordinates and clause figures come from
-   deterministic tools. A model (optional, any OpenAI-compatible endpoint) may route and phrase, but its
-   text never reaches a deliverable.
+   deterministic tools. A model (optional, any OpenAI-compatible endpoint) may route and phrase; its
+   text does not enter a post's own draft. It can reach a document in three places: the tender
+   check (a sheet of remarks, and lines in its list of open items, both marked as the model's), copies of documents changed
+   on the Rust workbench's Agent page (marked on the page, not in the file), and files that a model connected to an MCP
+   server saves with `write_deliverable` for a low-risk post (not marked).
 2. **The model never approves.** A program cannot approve by sending a flag: the Python MCP server
    neither offers nor accepts one, and the web apps refuse a `true` boolean. In civil-buddy's own model
    loop the model's tools have no confirm field, and a copied sentence is replaced.
@@ -137,7 +140,8 @@ Enforced in code, not in prompts; shipped as the security baseline (pull request
    this off." (the Rust workbench accepts only the Chinese sentence), and it covers that turn only. It is
    typed on its own, in the confirmation box, at the terminal's `approve>` prompt or in the desktop dialog:
    on the Python surfaces the sentence written into a task, or quoted from a tender, approves nothing. The
-   sentence is asked for only when a high-risk post is selected or loaded; in the Rust workbench's default
+   operator's own `civil exec --confirm` switch is an exception and takes no sentence. The sentence is asked for only when
+   a high-risk post is selected or loaded; in the Rust workbench's default
    automatic mode the model decides whether to load a post, and there a sentence pasted on a line of its own
    still approves (both are open items in [SECURITY.md](SECURITY.md)).
    The bid posts (bid-parse, bid-tech, bid-compliance) are **low risk** in `seed.json`: they draft without
@@ -158,14 +162,16 @@ Enforced in code, not in prompts; shipped as the security baseline (pull request
   `/api/sessions` and `/api/tools` returned 401. It is not a per-company pilot server; its address was given to
   the organisers, not published here. At that check the public health endpoint reported packing disabled on the
   Lightsail workbench; the tender-packing link ran on a backup gateway on our own machine behind a temporary tunnel.
-- **Docker image:** CI's `docker-smoke` job (pull request #64, merge commit `16316df`) builds the
+- **Docker image:** CI's `docker-smoke` job (civil-buddy pull request #64, merge commit `16316df`) builds the
   gateway image on every push and checks that it refuses to start without `CIVIL_TOKEN` (exit 3),
   answers 401 without the token and 200 with it, parses the synthetic ITT through the API, and keeps a
   session in its SQLite database across a container re-create and across `docker compose down` / `up`.
   The image starts the Python gateway and its browser demo; the Rust workbench uses the separate unified
   launcher. Container checks are local/CI evidence, not a Lightsail deployment result.
 - **Amazon Bedrock:** configurable through the OpenAI-compatible Chat Completions setting, but **never
-  run** from this repository. No result in this repository comes from a live model.
+  run** from this repository. No figure on this page comes from a live model. Live acceptance runs on
+  DeepSeek (2026-09-21, synthetic inputs) are recorded separately in
+  [docs/civil-buddy/acceptance/2026-09-21.json](docs/civil-buddy/acceptance/2026-09-21.json).
 - Operator guides: [minimal deployment](docs/deploy-minimal.md) and [Lightsail runbook](docs/deploy-aws-lightsail.md).
   The gateway also provides the token-protected `/demo` page: the linked run on the synthetic façade job in one
   click, or on a tender and a panel list you upload (size, row and cell limits; at most 2 runs at once).
@@ -189,8 +195,8 @@ Each figure comes from a command in this repository, run offline with no key.
 | Linked run (synthetic façade job) | 5 logistics clauses; 7 statements: 1 covered, 2 partial, 0 gap, 4 for a person. Rev B: 6 → 8 containers, 4 statements to re-confirm, 2 stale Word copies named | `python scripts/demo_facade.py` |
 | Link behaviour pinned by tests | Includes tenders that must *not* read as covered (a plan that does not fit, a 6,000 kg limit, size-only or negated container clauses, open-top / flat-rack types); current counts are printed by the command | `python scripts/test_tender_packing_link.py` |
 | English request routing, blind held-out set | `heldout_en2`: 28 sentences, accuracy 0.786, **0 false runs** (all 6 misses fall back to chat). The two other English sets are not blind and are not quoted | `python scripts/test_english_intents.py --score` |
-| Chinese request routing, held-out | 1.000 accuracy, 0 false runs | `python scripts/eval_task_intent.py --check` |
-| Packing fan-out evaluation (128 runs) | All 128 runs completed, but only **71 of 128** produced a plan that fits; 57 returned `can_fit=False` to a person | `python scripts/render_eval_table.py` |
+| Chinese request routing, held-out | `heldout2`: 18 sentences, accuracy 1.000, 0 false runs | `python scripts/eval_task_intent.py --check` |
+| Packing fan-out evaluation (128 runs) | All 128 runs completed, but only **71 of 128** produced a plan that fits: 64 of 64 on the 4-row sample and 7 of 64 on the 7-row one. The other 57 return `can_fit=False` to a person; 84 runs ended in `need_revision`, 27 of them with a plan that fits. Each run loads **one piece per cargo row**, not the listed quantities (2 to 7 crates). The input is 16 cargo variants of 2 public D-Wave 3D-BPP samples, 64 distinct inputs, 5 distinct outcomes | `python scripts/render_eval_table.py` |
 | Tools | 82 registered tools (71 write), each with JSON Schema input and output contracts; MCP scopes of 11 / 8 / 9 / 13 tools | `scripts/check_project.py` checks `tool-contracts` |
 | Release gate | Current offline checks, with separate full HTTP and Rust checks | `python scripts/check_project.py --list`; `npm run check`; `npm run check:full` |
 
@@ -200,12 +206,16 @@ The fan-out line that CI checks against the archive is kept in its original word
 > **128** 次（16 并发 × 8 轮），2026-09-02 复跑 **128/128 PASS**。PASS 只表示流水线跑完并返回了柜数与 `can_fit`，不表示都装得下：其中 `can_fit=True` **71/128**，其余 57 次 `can_fit=False` 交回人改方案
 
 In English: 128 runs (16 lanes × 8 rounds), re-run on 2026-09-02, 128/128 PASS, where PASS only means
-the pipeline finished and returned a container count and `can_fit`; `can_fit=True` in 71 of 128.
+the pipeline finished and returned a container count and `can_fit`; `can_fit=True` in 71 of 128. Until 2026-12-24 the
+packing pipeline read a JSON row that gave its count as `qty` as one piece, and the evaluation feeds `qty`; the
+pipeline now reads it, and the script states one piece per row so that a re-run repeats the archive. The full run
+with the listed quantities has not been made.
 Archive: [docs/eval/fanout16x8-2026-09-02](docs/eval/fanout16x8-2026-09-02/README.md).
 
 What we do **not** claim: results on real tender PDFs (archived first-run scores only; the files are
 outside the repository), any customer shipment, earlier held-out scores on sets now seen, a
-"L2 66/66" depth figure (no command produces it), and any live-model or Bedrock result.
+"L2 66/66" depth figure (no command produces it), and any live-model or Bedrock result (the recorded DeepSeek
+runs are single acceptance runs, not an evaluation).
 
 ## The rest of the product (briefly)
 

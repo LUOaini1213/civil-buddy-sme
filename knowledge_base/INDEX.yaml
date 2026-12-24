@@ -1,7 +1,7 @@
 # 知识库索引（scripts/gen_kb_index.py 生成）
 version: 2
 root: knowledge_base
-generated: 2026-08-29
+generated: 2026-12-24
 priority_order:
   - 01_rules
   - 02_tools

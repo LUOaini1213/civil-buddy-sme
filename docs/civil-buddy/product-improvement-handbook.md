@@ -2,7 +2,7 @@
 
 > 版本：2026-08-19  
 > 对象：要把 Civil Buddy 从「垂直场景 harness」抽成 **可讲、可测、可挂业务的 Agent 运行时**，同时不越界成投标机器人或电视 AgentOS 克隆。  
-> 对照：创维智能体平台岗所考的 Scheduler · Bus · ToolEngine · Memory · Auth · Trace。  
+> 对照：通用 Agent 平台的 Scheduler · Bus · ToolEngine · Memory · Auth · Trace。  
 > 领域皮肤：土木工作搭子 + 投标矩阵 + 装箱交付。数字仍只许工具算。
 
 全量产品规划书（总入口）：[product-plan.md](product-plan.md)。
@@ -23,7 +23,7 @@
 
 Civil Buddy **已经有护栏**（工具独占数字、chat/run、HITL、草稿门、评测脚本），**还没有平台内核**（通用调度、工具流水线、记忆 API、事件总线）。
 
-面试官和用户听到「66 专家 / 装柜 / 矩阵」会当业务 demo。改进目标是：这些业务变成 **挂在同一套运行时上的插件**，运行时本身有接口、状态机、错误码和回放。
+用户听到「66 专家 / 装柜 / 矩阵」会当业务 demo。改进目标是：这些业务变成 **挂在同一套运行时上的插件**，运行时本身有接口、状态机、错误码和回放。
 
 ```
 现在：  业务流（招标/装箱/岗） ──焊死──► 若干 Python 函数
@@ -210,7 +210,7 @@ def run_agent(session, user_msg, tools, llm, max_steps=8):
 3. **提问不写盘。** `intent=chat` 时 ToolEngine 对写盘类返回 `permission_denied`。  
 4. **失败可分类。** 禁止 `except: pass` 后让模型补数；用上一节错误码。  
 5. **评测先于叙事。** 每刀必须有驱动**已上线入口**的脚本，而不是「演示过」。  
-6. **Python 先做内核接口**（JD 必备）。Go 热路径列为 P2，不阻塞。  
+6. **Python 先做内核接口**。Go 热路径列为 P2，不阻塞。  
 7. **不把总判改成「合格」** 除非默认面真能 chat/run + 真装箱 + 可回放 Run。
 
 ---
@@ -219,7 +219,7 @@ def run_agent(session, user_msg, tools, llm, max_steps=8):
 
 ### P0 · 内核可讲（约 2–3 刀，优先）
 
-目标：简历能写「ToolEngine + Scheduler + 真装箱接通」，面试能画状态机并指到代码。
+目标：ToolEngine + Scheduler + 真装箱接通，状态机每一步都能指到代码。
 
 | 刀 | 做什么 | 验收（必须跑） |
 |----|--------|----------------|
@@ -356,7 +356,7 @@ python scripts/test_agent_loop.py
 
 ---
 
-## 8. 电视/家庭场景怎么映射（面试与设计共用）
+## 8. 电视/家庭场景怎么映射
 
 不改产品去做电视，但内核接口要能讲迁移：
 
@@ -370,7 +370,7 @@ python scripts/test_agent_loop.py
 
 ---
 
-## 9. 90 天排期（连续实习强度，可压缩）
+## 9. 90 天排期（可压缩）
 
 | 周 | 交付 |
 |----|------|

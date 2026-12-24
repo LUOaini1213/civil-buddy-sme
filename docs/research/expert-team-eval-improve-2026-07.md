@@ -96,7 +96,7 @@
 **对照我们**
 | 已对齐 | 缺口 |
 |--------|------|
-| 双口径 N0/3D、crate_passthrough | 业务情景「龙申 1 柜 / 工厂 2 柜」未产品化预设 |
+| 双口径 N0/3D、crate_passthrough | 业务情景「单票 1 柜 / 工厂 2 柜」未产品化预设 |
 | part_no 字段 | 缺「按批次/目的地」自动分票 what-if |
 
 **建议**
@@ -137,7 +137,7 @@ What-if          ████████░░░░░░  65%  ← 有API，N
 | ID | 改进 | 验收 |
 |----|------|------|
 | E5 | replan 归因写入 `output/runs/*/replan_log.json` | 可统计 Top 原因 |
-| E6 | 业务 preset 龙申/工厂 | demo 一键 |
+| E6 | 业务 preset 单柜票/工厂票 | demo 一键 |
 | E7 | 前端 3D/总览同步垫梁色 | 与侧视一致 |
 | E8 | pre_ship_checklist HITL | 勾选后才 ship_ok 终态（可选开关） |
 

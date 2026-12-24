@@ -12,7 +12,7 @@
 
 ```bash
 python scripts/run_precommit_tests.py --quick
-python scripts/demo_vmu1_site.py --with-shipped
+python scripts/demo_vmu1_site.py
 python scripts/build_judge_package.py
 # Agent（另开网关）
 powershell -File scripts/start_gateway.ps1

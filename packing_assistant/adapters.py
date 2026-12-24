@@ -6,9 +6,7 @@ from typing import Any, Dict, List
 
 
 def material_quantity(m: Dict[str, Any]) -> int:
-    """这一行引擎按几件算。`qty` 与 `quantity` 同义：cargo_feasibility 和
-    nonstandard_inspect 一直认 `qty`，只有这里不认时，可行性按 N 件判、装箱却只装 1 件。
-    """
+    """这一行引擎按几件算。`qty`、`quantity`、`数量` 同义，读原始行的地方都认这三个键。"""
     raw = m.get("quantity") or m.get("数量") or m.get("qty") or 1
     return int(float(raw)) if isinstance(raw, str) else int(raw)
 

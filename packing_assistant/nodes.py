@@ -507,7 +507,7 @@ def summarize(state: PackingState) -> Dict[str, Any]:
     err_lines = "\n".join(f"  - {e}" for e in errors[:5]) if errors else "  - 无"
 
     template = f"""# 装箱与拼柜方案汇总
-（REDACTED-PROJECT · 钢结构件）
+（示例项目 · 钢结构件）
 
 ## 材料清单
 共 {len(materials)} 条

@@ -269,7 +269,7 @@ def _render_markdown(
         "",
         f"**方案编号**：{plan_id}",
         f"**生成时间**：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
-        "**项目**：REDACTED-PROJECT · 钢结构件",
+        "**项目**：示例项目 · 钢结构件",
         "",
         "## 一、结论摘要",
         "",

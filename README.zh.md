@@ -64,7 +64,7 @@ submit_blocked=true  secret_leak=false  禁止：可以投标 / 可以开工
 
 </details>
 
-**是什么** — 装箱引擎 `pack-ship` 做了 128 次评测，招标解析、招标与投标响应比对、招标↔装柜联动等也各有可复跑的检查；其余岗位是 SOP 技能，深度见下表，不是 66 个引擎。工作台覆盖土木 / 施工 / 投标 16 大类。每岗一份 `SKILL.md` 按 SOP 出稿；**硬数字（坐标、柜数、单价）只由确定性工具算**，模型负责路由和起草；`workbench/seed.json` 里的 19 个高风险岗（结构、岩土、安全交底等）写盘前**须持证人员打出确认句**。投标三岗（bid-parse / bid-tech / bid-compliance）是低风险岗，不问确认句，但成稿一律 `submit_blocked=true`，资格和否决条款逐行留给人。产出是内部讨论草稿，不是签认件。CI 每次提交只跑 2 lane × 1 round 离线切片，128 次全量评测是另一次留档复跑。CAD、施工计划和箱单台账是预览工具，不是签认模型。
+**是什么** — 装箱引擎 `pack-ship` 做了 128 次评测，招标解析、招标与投标响应比对、招标↔装柜联动等也各有可复跑的检查；其余岗位是 SOP 技能，深度见下表，不是 66 个引擎。工作台覆盖土木 / 施工 / 投标 16 大类。每岗一份 `SKILL.md` 按 SOP 出稿；**坐标和柜数只由确定性工具算**；单价不算，只抄用户给的报价，没有就写 TBD 或 UNSPECIFIED。模型负责路由和讲解，成稿由程序按该岗的栏目写；这些岗里，模型自己写的字能进三种文档：招标核对（「模型意见」附页，和汇总「缺项与冲突」里标了「模型意见，未核验」的行）；Rust 工作台 Agent 页上改过的文档副本（页面上标明出自模型，文件里没有标）；连接 MCP 服务的模型用 `write_deliverable` 替低风险岗存的文件（没有标）。`workbench/seed.json` 里的 19 个高风险岗（结构、岩土、安全交底等）写盘前**须有人键入确认句**（两个例外：终端里操作者自己的 `civil exec --confirm` 开关；Rust 工作台 Agent 页没有点名岗位时，由模型决定载入哪个岗，没载入高风险岗就不问）；程序不核对键入的人是否持证。投标三岗（bid-parse / bid-tech / bid-compliance）是低风险岗，不需要确认句；每份成稿开头都写明是草稿，只供内部讨论或不可递交，资格和否决条款逐行留给人。产出是内部讨论草稿，不是签认件。CI 每次提交只跑 2 lane × 1 round 离线切片，128 次全量评测是另一次留档复跑。CAD、施工计划和箱单台账是预览工具，不是签认模型。
 
 **给谁用** — 物机 / 物流 / 投标岗的日常起草与装柜计算。装箱引擎 pack-ship 是其中一岗，也是前身独立仓 `packing-agent`（已并入本仓，旧链接自动跳转）。
 
@@ -73,7 +73,7 @@ submit_blocked=true  secret_leak=false  禁止：可以投标 / 可以开工
 | 证据 | 数字 | 复跑 |
 |---|---|---|
 | 66 岗诚实分级 | L1 知识库 66/66 · L3 引擎岗 1（分级表里的「L2 66/66」没有一条命令能复现，这里不引用） | [docs/depth-ladder.md](docs/depth-ladder.md)（每级挂验收命令） |
-| 自动化装箱评测 | **128** 次（16 并发 × 8 轮），2026-09-02 复跑 **128/128 PASS**。PASS 只表示流水线跑完并返回了柜数与 `can_fit`，不表示都装得下：其中 `can_fit=True` **71/128**，其余 57 次 `can_fit=False` 交回人改方案 | [留档](docs/eval/fanout16x8-2026-09-02/README.md)（128 条逐次记录）· `python scripts/fanout16x8_online_cargo.py`（联网抓公开货样约 4 分钟；`--skip-fetch` 用仓内 `data/external/fanout16x8/` 缓存可离线跑）· 本表数字由 `python scripts/render_eval_table.py --check README.md` 对留档核对（CI）· CI 每次提交跑 2 lane × 1 round 离线切片 |
+| 自动化装箱评测 | **128** 次（16 并发 × 8 轮），2026-09-02 复跑 **128/128 PASS**。输入来自 **2** 个公开 D-Wave 3D-BPP 样本，派生 **16** 个货物变体，再按轮次改长度与装箱选项，共 **64** 种不同输入（每 lane 8 轮里 4 种，其余是同一输入重跑，作稳定性检查，不是 128 个独立案例）；留档里共 **5** 种结果（箱数、`can_fit`、柜数的组合）。PASS 只表示流水线跑完并返回了柜数与 `can_fit`，不表示都装得下：其中 `can_fit=True` **71/128**，其余 57 次 `can_fit=False` 交回人改方案。**每行货只装 1 件，不是清单上的件数**（每次 2–7 箱）；按样本分：64/64 次装得下（4 行的样本）、7/64 次装得下（7 行的样本）。终态 `need_revision` 84 次，其中 27 次方案装得下。按清单件数的 128 次评测还没有跑过 | [留档](docs/eval/fanout16x8-2026-09-02/README.md)（128 条逐次记录）· `python scripts/fanout16x8_online_cargo.py`（联网抓公开货样约 4 分钟；`--skip-fetch` 用仓内 `data/external/fanout16x8/` 缓存可离线跑）· 本表数字由 `python scripts/render_eval_table.py --check README.zh.md` 对留档核对（CI）· CI 每次提交跑 2 lane × 1 round 离线切片 |
 | steps 主路径 vs LLM 自主调工具 | 影子评测（steps 臂 vs `llm_toolcall` 臂），CI 每次提交都跑 tiny 一例 | `python scripts/eval_workteams_cli.py --tiny-only`。**CI 里没有 Key**：llm 臂的工具选择走 `policy_fallback`（`harness._path_honesty` 会标出），CI 证明的是链路与两臂一致性检查，不是真模型的表现 |
 | Agent 中间件四拍剧本 | 正常放行 → 越权被拒 → 工具故障重试降级 → 成本超限熔断 | `python scripts/demo_agent_middleware.py`（无需 Key）· 断言版 `python scripts/test_agent_middleware.py` 与 `npm run check` 在 CI 每次提交都跑 |
 | 端到端金线 | 8/8（R13 时点实测，需 playwright，未进 CI） | `python scripts/r13_golden_path_e2e.py` |
@@ -163,7 +163,7 @@ docs/                # 装箱架构与产品主线
 ## 装箱引擎（原 packing-agent）
 
 架构：**大 Team ⊃ Team A（成箱）+ Team B（拼柜）** · Harness 0.6.4  
-NL → IntentSpec → 白名单 tools → HITL → 影子评测。
+NL → IntentSpec → 白名单 tools 成箱 → HITL → 白名单 tools 拼柜 → 影子评测。
 
 ![Packing HITL graph](docs/diagrams/langgraph-create-app.jpg)
 
@@ -182,7 +182,7 @@ python scripts/eval_workteams_cli.py --tiny-only      # steps vs llm 影子评�
 
 | 变量 | 说明 |
 |------|------|
-| `CIVIL_API_KEY` / `OPENAI_API_KEY` / `DEEPSEEK_API_KEY` | 成稿用的 Chat Completions Key（自选；DeepSeek 可选） |
+| `CIVIL_API_KEY` / `OPENAI_API_KEY` / `DEEPSEEK_API_KEY` | 模型问答、模型模式和 Agent 页用的 Chat Completions Key（自选；DeepSeek 可选）；岗位出稿不需要 Key |
 | `CIVIL_API_BASE` / `OPENAI_BASE_URL` | 兼容网关，例 `https://api.openai.com/v1` |
 | `CIVIL_MODEL` / `LLM_MODEL` | 模型名，须与网关一致 |
 | `CIVIL_TOKEN` | 访问口令：工作台与网关共用；设了之后每个 API 路由都要口令（本机也要）；没设口令监听非本机地址会拒绝启动 |

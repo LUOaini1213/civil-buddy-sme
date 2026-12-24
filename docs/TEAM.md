@@ -86,7 +86,7 @@ docs/<简述>
 #### P1-02 [P0] 尺寸覆盖 dims_override 补齐高频件
 - Labels: `phase1`, `priority-p0`
 - 路径：`knowledge/dims_override.json`
-- 验收：REDACTED-CLIENT高频件不再靠错误估算
+- 验收：高频件不再靠错误估算
 
 #### P1-03 [P0] 结构结论业务口径文档
 - Labels: `phase1`, `docs`, `priority-p0`

@@ -9,7 +9,7 @@
 |----|------|------|----------------|
 | **L1 KB 草稿岗** | 每岗四件套：faq≥5 + README 字段表 + outline 缺数栏 + `search_kb` 命中本岗（且不见兄弟岗私库） | **66/66** | `python scripts/test_kb_k4_depth.py` → `PASS kb_k4_depth experts=66 faq5=66 fields=66 gaps=66 search_hit=66` |
 | **L2 工具写盘岗** | 该岗有自己的成稿栏位/写盘函数（非通用 `_draft_markdown` 骨架句） | **66/66** | 依据 product-plan §3.2/§7.2 逐岗字段和测试证据；T044–T047 新增 20 岗，真实 Markdown 与 Excel 的四组回归共 105 项通过；新分发包另做本地验收 |
-| **L3 引擎岗** | 硬数字走本仓引擎：NL→IntentSpec→白名单 tools→HITL→影子评测 | **1**（pack-ship） | `python scripts/demo_one_shot.py` → ALL_PASS；`python scripts/eval_competition_scorecard.py --skip-phase0` → 综合分 **8.85**（本地校准、对外口径）门禁全 PASS |
+| **L3 引擎岗** | 硬数字走本仓引擎：NL→IntentSpec→白名单 tools 成箱→HITL→白名单 tools 拼柜→影子评测 | **1**（pack-ship） | `python scripts/demo_one_shot.py` → ALL_PASS；`python scripts/eval_competition_scorecard.py --skip-phase0` → 综合分 **8.85**（本地校准、对外口径）门禁全 PASS |
 
 **L3 pack-ship 证据链（净仓能复跑的是长框架样例）：**
 

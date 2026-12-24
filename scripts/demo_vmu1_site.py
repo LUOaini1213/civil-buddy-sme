@@ -6,7 +6,8 @@
 
 用法（仓库根目录）:
   python scripts/demo_vmu1_site.py
-  python scripts/demo_vmu1_site.py --with-shipped   # 附带已发 REDACTED-REF 复算
+
+料单不在仓库里：用环境变量 PACKING_POR_DIR 指向本机目录；没有时分步脚本打印 SKIP。
 
 不写死柜数；订柜用有效体积，外廓仅 3D。
 """
@@ -25,7 +26,6 @@ sys.path.insert(0, str(ROOT))
 
 OUT_DEMO = ROOT / "output" / "demo_package"
 OUT_SITE = ROOT / "output" / "vmu1_site_only"
-OUT_SHIP = ROOT / "output" / "vmu1_shipped"
 
 
 def _run(cmd: list[str], timeout: int = 300) -> int:
@@ -34,7 +34,7 @@ def _run(cmd: list[str], timeout: int = 300) -> int:
     return int(r.returncode)
 
 
-def assemble_package(*, with_shipped: bool) -> Path:
+def assemble_package() -> Path:
     OUT_DEMO.mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     pack = OUT_DEMO / f"vmu1_site_{ts}"
@@ -49,15 +49,6 @@ def assemble_package(*, with_shipped: bool) -> Path:
         src = OUT_SITE / name
         if src.exists():
             shutil.copy2(src, pack / name)
-
-    if with_shipped:
-        for name in (
-            "VMU1_已发货_REDACTED-REF_装柜复算.md",
-            "vmu1_shipped_REDACTED-REF_pack.json",
-        ):
-            src = OUT_SHIP / name
-            if src.exists():
-                shutil.copy2(src, pack / name)
 
     # 最新侧视图（若有）
     side_dir = pack / "images"
@@ -87,7 +78,6 @@ def assemble_package(*, with_shipped: bool) -> Path:
 |------|----------|--------|
 | **订柜 N0** | **{n0}** | 重量 + 有效包装体积，**订舱用这个** |
 | **3D 建议柜数** | **{used}**（can_fit={can}） | 当量外廓摆柜上界，可与 N0 不同 |
-| 已发 REDACTED-REF | 2 柜（装货单） | 对照样例，非写死约束 |
 
 **创新点一句：** 多智能体成箱+拼柜；订柜用有效体积，外廓只做 3D；避免空心包装虚高柜数。
 
@@ -97,7 +87,6 @@ def assemble_package(*, with_shipped: bool) -> Path:
 - `vmu1_site_only_pack.json` — 可复现数字
 - `materials_vmu1_site_remaining.xlsx` — 当量材料/箱输入
 - `images/` — 最近侧视图（若本机曾出图）
-- 可选：`VMU1_已发货_REDACTED-REF_装柜复算.md` — 已发 2 柜复算
 
 ## 复现命令
 
@@ -106,7 +95,6 @@ def assemble_package(*, with_shipped: bool) -> Path:
 python scripts/demo_vmu1_site.py
 # 或分步：
 python scripts/run_vmu1_site_only.py
-python scripts/run_vmu1_shipped_REDACTED-REF.py   # 可选已发
 ```
 
 ## 提交前必跑
@@ -129,7 +117,6 @@ python scripts/run_precommit_tests.py
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="VMU1 工地演示主路径")
-    ap.add_argument("--with-shipped", action="store_true", help="同时复算已发 REDACTED-REF")
     ap.add_argument("--skip-run", action="store_true", help="只打包已有 output，不重跑")
     args = ap.parse_args()
 
@@ -142,12 +129,8 @@ def main() -> int:
         if rc != 0:
             print("FAIL run_vmu1_site_only", rc)
             return rc
-        if args.with_shipped:
-            rc2 = _run([sys.executable, "scripts/run_vmu1_shipped_REDACTED-REF.py"], timeout=300)
-            if rc2 != 0:
-                print("WARN shipped script failed", rc2)
 
-    pack = assemble_package(with_shipped=args.with_shipped or (OUT_SHIP / "VMU1_已发货_REDACTED-REF_装柜复算.md").exists())
+    pack = assemble_package()
 
     # 控制台摘要
     md = OUT_SITE / "VMU1_送工地_剩余装柜估算.md"

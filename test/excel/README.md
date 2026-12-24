@@ -1,34 +1,18 @@
-# 钢结构业务测试集（Excel）
+# 钢结构测试集（合成 Excel）
 
-> 网上几乎没有同类型「材料→铁架→拼柜」真实数据集。
-> 本目录由 `scripts/build_steel_test_set.py` 从REDACTED-CLIENT项目 Excel 拆分 + 合成生成。
+`synthetic/` 下 5 份材料清单全部是合成数据，由 `scripts/build_steel_test_set.py` 生成，不含任何真实项目的料单。
 
-## 标准列
-
-### materials（材料清单）
-`id | name | spec | quantity | weight_kg | total_weight_kg | length_mm | width_mm | height_mm | part_no | source_sheet | note`
-
-### boxes（已装铁架明细）
-`box_group | box_type | seq | name | part_no | drawing_no | length_mm | width_mm | height_mm | weight_kg | quantity | total_weight_kg | source_sheet | note`
-
-### full_flow
-多 sheet：`materials` + `box_lines` + `containers` + `meta`
-
-## 文件说明
+列：`id | name | spec | quantity | weight_kg | total_weight_kg | length_mm | width_mm | height_mm | part_no | source_sheet | note`
 
 | 文件 | 用途 |
 |------|------|
-| test_materials_01.xlsx | 报价单材料 → Team A 材料解析/选箱 |
-| test_boxes_1.1m.xlsx 等 | 装货单按框型拆分 → 对照真实合箱 |
-| test_full_flow.xlsx | 材料+箱子+建议柜型 |
-| syn_*.xlsx | 合成：短件/超长/近限重/超重风险/混装 |
-
-## 跑法
+| syn_short_frames.xlsx | 只有短件 |
+| syn_long_6m.xlsx | 大量 4–6 米超长件 |
+| syn_near_payload.xlsx | 总重接近 40HQ 限重 |
+| syn_overweight_risk.xlsx | 故意超重 / 超尺，测风险合规 |
+| syn_mixed_realistic.xlsx | 长短混装 |
 
 ```bash
-# 仅生成
-python scripts/build_steel_test_set.py
-
-# 用材料 Excel 跑拼柜
-python scripts/run_excel_tests.py
+python scripts/build_steel_test_set.py   # 重新生成
+python scripts/run_excel_tests.py        # 用这些清单跑拼柜
 ```

@@ -62,7 +62,7 @@ ISSUES: List[Dict[str, Any]] = [
 `knowledge/dims_override.json`、`tools/dims_override.py`
 
 ## 任务
-为REDACTED-CLIENT高频件配置 length/width/height 覆盖，减少估算尺寸。
+为高频件配置 length/width/height 覆盖，减少估算尺寸。
 
 ## 验收
 关键件 `dims_estimated=false` 或来源为 override。

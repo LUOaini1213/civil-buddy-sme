@@ -87,7 +87,7 @@ def piece_solid_m3(materials: Sequence[Dict[str, Any]]) -> float:
         L = _f(m.get("length_mm") or m.get("L"))
         W = _f(m.get("width_mm") or m.get("W"))
         H = _f(m.get("height_mm") or m.get("H"))
-        q = max(_f(m.get("quantity") or m.get("q") or 1), 1)
+        q = max(_f(m.get("quantity") or m.get("数量") or m.get("qty") or m.get("q") or 1), 1)
         total += L * W * H * q / 1e9
     return total
 
@@ -108,7 +108,7 @@ def pack_effective_m3(
         L = _f(m.get("length_mm") or m.get("L"))
         W = _f(m.get("width_mm") or m.get("W"))
         H = _f(m.get("height_mm") or m.get("H"))
-        q = max(_f(m.get("quantity") or m.get("q") or 1), 1)
+        q = max(_f(m.get("quantity") or m.get("数量") or m.get("qty") or m.get("q") or 1), 1)
         v = L * W * H * q / 1e9
         cat = str(m.get("volume_category") or infer_category(m))
         fac = float(
@@ -331,7 +331,7 @@ def estimate_containers(
         elif materials:
             net = sum(
                 _f(m.get("total_weight_kg"))
-                or _f(m.get("weight_kg")) * max(_f(m.get("quantity") or 1), 1)
+                or _f(m.get("weight_kg")) * max(_f(m.get("quantity") or m.get("数量") or m.get("qty") or 1), 1)
                 for m in materials
             )
             gross_kg = net * 1.12

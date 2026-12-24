@@ -1,7 +1,7 @@
 # 产品主线：项目投标应答 + 交付链路（幕墙窄行业）
 
 > **主线代号**：**C** · Tender × Delivery  
-> **行业**：幕墙 / 建筑围护 / 项目物料（REDACTED-VENDOR 类）  
+> **行业**：幕墙 / 建筑围护 / 项目物料  
 > **基座**：现有 packing-agent（大 Team ⊃ A 成箱 + B 拼柜）  
 > **Harness**：≥0.6.4  
 > **状态**：M0–M1 完成 · **M2 可演示**（`/api/tender/delivery` + 默认 UI）  

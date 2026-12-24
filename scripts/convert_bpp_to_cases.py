@@ -542,16 +542,15 @@ def main() -> int:
 
     # index
     index = {
-        "dir": str(out),
+        "dir": out.relative_to(ROOT).as_posix() if out.is_relative_to(ROOT) else str(out),
         "cases": [Path(p).name for p in generated],
         "usage": {
             "stage2_load": "scripts/run_benchmark_cases.py",
             "convert": "scripts/convert_bpp_to_cases.py",
-            "business": "test/excel REDACTED-CLIENT真实数据",
+            "business": "test/excel（合成）",
         },
         "notes": [
             "通用 BPP 数据只测拼柜引擎，不做结构计算当真",
-            "业务正确性仍以REDACTED-CLIENT Excel 为主",
         ],
     }
     (out / "INDEX.json").write_text(

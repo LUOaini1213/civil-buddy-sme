@@ -35,11 +35,11 @@ def batch_tag(row: Dict[str, Any]) -> str:
         + " "
         + site._s(row.get("訂貨單/加工圖號"))
     ).upper()
-    # POR 号最可靠：REDACTED-CODE-VMU-0001-...
+    # 批次号最可靠：VMU-0001 ...
     for i, tag in enumerate(VMU_TAGS, 1):
         if f"VMU-000{i}" in text or f"VMU000{i}" in text.replace("-", ""):
             return tag
-    if "REDACTED-CODE" in text or "VMU-01" in text:
+    if "VMU-01" in text:
         return "VMU1"
     if "VMU02" in text:
         return "VMU2"
@@ -290,7 +290,6 @@ def main() -> int:
         "|------|:------------:|------|",
         "| `run_vmu_all_site_pack` / `run_vmu1_site_only` | 否 | 当量成箱 + **booking 订柜** + bin3d |",
         "| `--agents VMUx` | **是** | 主控→材料→结构→装箱→确认→规划→装载→评估→风险→出图→finalize |",
-        "| `run_nine_por_vmu_real`（历史） | 是 | POR/VMU1 提料尺寸+FAC 估算 |",
         "",
         "## 各批次订柜结果（booking 路径）",
         "",

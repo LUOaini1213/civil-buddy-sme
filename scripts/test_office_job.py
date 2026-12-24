@@ -21,7 +21,7 @@ def main() -> int:
 
     assert is_forbidden_layout(Path(r"D:\layout"))
     assert is_forbidden_layout(Path(r"D:\layout\foo"))
-    assert not is_forbidden_layout(Path(r"C:\Users\LW\civil-buddy"))
+    assert not is_forbidden_layout(Path(r"C:\Users\you\civil-buddy"))
 
     os.environ["CIVIL_JOB_ROOT"] = r"D:\layout"
     assert not is_forbidden_layout(job_root())

@@ -169,7 +169,7 @@ th,td{{border:1px solid #2a3a52;padding:6px}} th{{background:#1a2332;color:#93c5
 <h1>公开 3D-BPP 拼柜基准 ok={summary['ok']} fail={summary['fail']}</h1>
 <div class="note">
 <strong>用途分层：</strong>D-Wave/Case A → 算法冒烟；Case B/40HQ style → 长件风格；
-Case C/overweight → 限重风险；<b>业务正确性仍以 test/excel REDACTED-CLIENT数据为准</b>。
+Case C/overweight → 限重风险。
 结构计算勿用这些通用箱当真。
 </div>
 <table><thead><tr>

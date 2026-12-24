@@ -3,8 +3,7 @@
 将 Material_Summary 进度表转为材料行（尺寸经验估算），用本项目流水线粗算柜数。
 
 用法:
-  python scripts/run_material_summary_pack.py
-  python scripts/run_material_summary_pack.py --xlsx "C:/Users/.../Material_Summary (3).xlsx"
+  python scripts/run_material_summary_pack.py --xlsx "C:/Users/.../Material_Summary.xlsx"
 """
 
 from __future__ import annotations
@@ -301,7 +300,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--xlsx",
-        default=r"C:\Users\wenjie.luo\Downloads\Material_Summary (3).xlsx",
+        required=True,
+        help="Material_Summary 工作簿的路径（不在仓库里）",
     )
     ap.add_argument("--container", default="40HQ", choices=["20GP", "40GP", "40HQ"])
     ap.add_argument("--also-40gp", action="store_true", help="再跑一版 40GP 对比")

@@ -58,7 +58,6 @@
 | 项 | 状态 |
 |----|------|
 | 虚高消除，VMU1 N0≈2 | 已完成 |
-| 已发 REDACTED-REF 复算 2 柜 | 已完成 |
 | Agent 过程可演示 | 已完成 |
 | 当量直通 Agent（工地） | 已完成 `crate_passthrough` |
 | 完整有限元 / ML 装箱 | **不做** |
@@ -88,7 +87,7 @@
 ```text
 pip install -r requirements.txt
 # A 数字
-python scripts/demo_vmu1_site.py --with-shipped
+python scripts/demo_vmu1_site.py
 # B Agent
 python -m uvicorn gateway.app:app --host 127.0.0.1 --port 8000
 python scripts/demo_nine_agents_trace.py --via-api

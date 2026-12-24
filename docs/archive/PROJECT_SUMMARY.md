@@ -32,7 +32,7 @@ data/external/       # 公开 BPP 样例（D-Wave 等）
 pip install -r requirements.txt
 python main.py --demo --trace
 python scripts/run_test_shipments.py          # PDF 项目拼柜
-python scripts/build_steel_test_set.py        # REDACTED-CLIENT Excel → test/excel
+python scripts/build_steel_test_set.py        # 合成 → test/excel
 python scripts/run_excel_tests.py
 python scripts/fetch_external_datasets.py
 python scripts/convert_bpp_to_cases.py
