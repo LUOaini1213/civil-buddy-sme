@@ -331,3 +331,17 @@ fn output_directory_and_file_links_cannot_escape() {
     assert_eq!(call()["result"]["isError"], true);
     assert_eq!(std::fs::read_to_string(&protected).unwrap(), "unchanged");
 }
+
+#[test]
+fn a_named_region_reaches_the_draft_and_none_is_assumed() {
+    for (text, want) in [
+        ("新加坡工地", "SG"), ("a site in Singapore", "SG"), ("SG工地 给排水", "SG"), ("中国上海", "CN"), ("辖区：CN", "CN"),
+        ("欧盟项目", "EU"), ("CN/SG 对照", "DUAL"), ("招标编号 LJZB-2026-SG-0418 施工", "UNSPECIFIED"), ("写一份给排水说明", "UNSPECIFIED"),
+    ] {
+        assert_eq!(civil_workbench::agent::detect_jurisdiction(text), want, "{text}");
+    }
+    let ticket = |args| civil_workbench::harness::Ticket::from_args("s", &args).jurisdiction;
+    assert_eq!(ticket(json!({"brief": "中国上海，招标正文"})), "CN");
+    assert_eq!(ticket(json!({"brief": "招标正文", "jurisdiction": ""})), "UNSPECIFIED");
+    assert_eq!(ticket(json!({"brief": "中国上海", "jurisdiction": "SG"})), "SG");
+}

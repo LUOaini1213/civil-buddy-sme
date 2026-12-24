@@ -2813,10 +2813,10 @@ def _proc_plan_md(text: str) -> str:
 def _pc_price(line: str) -> str:
     if "无报价" in (line or ""):
         return "TBD"
-    m = _QUOTE_QTY.search(line or "")
-    if not m:
+    quotes = list(_QUOTE_QTY.finditer(line or ""))
+    if len(quotes) != 1:      # several quotes on one line: whose is whose is not guessed
         return "TBD"
-    return f"{m.group('qty')}（用户报价）"
+    return f"{quotes[0].group('qty')}（用户报价）"
 
 
 def _parse_compare(blob: str) -> tuple:

@@ -127,8 +127,10 @@ Enforced in code, not in prompts; shipped as the security baseline (pull request
 
 1. **Code computes the numbers.** Container counts, masses, coordinates and clause figures come from
    deterministic tools. A model (optional, any OpenAI-compatible endpoint) may route and phrase; its
-   text does not enter a post's own draft. It reaches a document in two places, both labelled as the model's: a sheet of
-   remarks in the tender check, and changes proposed in a copy of a document on the Rust workbench's Agent page.
+   text does not enter a post's own draft. It can reach a document in three places: the tender
+   check (a sheet of remarks, and lines in its list of open items, both marked as the model's), copies of documents changed
+   on the Rust workbench's Agent page (marked on the page, not in the file), and files that a model connected to an MCP
+   server saves with `write_deliverable` for a low-risk post (not marked).
 2. **The model never approves.** A program cannot approve by sending a flag: the Python MCP server
    neither offers nor accepts one, and the web apps refuse a `true` boolean. In civil-buddy's own model
    loop the model's tools have no confirm field, and a copied sentence is replaced.
@@ -138,7 +140,8 @@ Enforced in code, not in prompts; shipped as the security baseline (pull request
    this off." (the Rust workbench accepts only the Chinese sentence), and it covers that turn only. It is
    typed on its own, in the confirmation box, at the terminal's `approve>` prompt or in the desktop dialog:
    on the Python surfaces the sentence written into a task, or quoted from a tender, approves nothing. The
-   sentence is asked for only when a high-risk post is selected or loaded; in the Rust workbench's default
+   operator's own `civil exec --confirm` switch is an exception and takes no sentence. The sentence is asked for only when
+   a high-risk post is selected or loaded; in the Rust workbench's default
    automatic mode the model decides whether to load a post, and there a sentence pasted on a line of its own
    still approves (both are open items in [SECURITY.md](SECURITY.md)).
    The bid posts (bid-parse, bid-tech, bid-compliance) are **low risk** in `seed.json`: they draft without

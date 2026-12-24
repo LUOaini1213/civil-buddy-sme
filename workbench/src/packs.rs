@@ -1698,7 +1698,7 @@ fn scheme_draft(ctx: &mut ToolCtx, args: &Value) -> String {
     let project = nonempty(&s(args, "project_name"), "未命名工程");
     let scope = nonempty(&s(args, "work_scope"), "待填");
     let (jur, banner) = zone_banner(args);
-    let site = nonempty(&s(args, "site_name"), "Singapore site");
+    let site = nonempty(&s(args, "site_name"), "待填");
     let gathered = gather_scheme_facts(ctx, args);
     let facts = if gathered.trim().is_empty() {
         "（用户未提供，整节待填）".to_string()
@@ -1848,13 +1848,10 @@ fn judge_hazard(ctx: &mut ToolCtx, args: &Value) -> String {
         "work at height",
         "working at height",
     ];
-    let hit_word = if sg {
-        sg_triggers
-            .iter()
-            .any(|w| blob.to_ascii_lowercase().contains(&w.to_ascii_lowercase()))
-    } else {
-        cn_triggers.iter().any(|w| blob.contains(*w))
-    };
+    // No region named: a hit in either list is enough to send the work to a person.
+    let low = blob.to_ascii_lowercase();
+    let hit_word = (jur != "CN" && sg_triggers.iter().any(|w| low.contains(&w.to_ascii_lowercase())))
+        || (!sg && cn_triggers.iter().any(|w| blob.contains(*w)));
     let (verdict, reason) = if sg {
         if hit_word || h.map(|x| x >= 2.0).unwrap_or(false) || d.map(|x| x >= 1.5).unwrap_or(false) {
             (
@@ -2156,7 +2153,7 @@ fn mix_outline(ctx: &mut ToolCtx, args: &Value) -> String {
     let four = format!(
         "| 层次 | 本稿 |\n| --- | --- |\n| 初步（理论）配合比 | 缺原材料密度、含水、需水量则停。用量待填。 |\n| 基准配合比 | 无试拌记录不锁基准。 |\n| 试验室配合比 | 强度与耐久性复核通过后才能作为换算起点。 |\n| 施工配合比 | {layer4} |"
     );
-    let basis = if jur == "SG" {
+    let basis = if jur != "CN" && jur != "DUAL" {
         "公开名称只写族名。条款 unspecified_clause。用户未提供文本则不得写入已核实块，不得摘条款。".to_string()
     } else {
         "公开名称，年份以项目现行有效版为准，状态 unverified / unspecified_clause。《普通混凝土配合比设计规程》JGJ 55；《砌筑砂浆配合比设计规程》JGJ/T 98；《混凝土质量控制标准》GB 50164；《混凝土结构工程施工质量验收规范》GB 50204；《预拌混凝土》GB/T 14902。用户未提供文本则不得写入已核实块，不得摘条款。".to_string()
@@ -3688,7 +3685,7 @@ fn tax_calendar(ctx: &mut ToolCtx, args: &Value) -> String {
         .replace('|', "&#124;").replace(['\r', '\n'], "；");
     let field = |key: &str, labels: &str| {
         if brief.is_empty() { return cell(s(args, key)); }
-        // fat_args has historical defaults such as period=2026-08. A source
+        // fat_args copies the whole request into most fields. A source
         // request must explicitly provide a value before it enters this table.
         let pattern = format!(r"(?:^|[;；\r\n])\s*(?:{labels})\s*[:：=]\s*([^;；\r\n]+)");
         let re = regex::Regex::new(&pattern).unwrap();
@@ -4878,7 +4875,7 @@ fn lab_record_ledger(ctx: &mut ToolCtx, args: &Value) -> String {
         }
         out
     };
-    let basis = if jur == "SG" {
+    let basis = if jur != "CN" && jur != "DUAL" {
         "公开名称只写族名。试验方法标准只写名称，正文禁止摘步骤。条款 unspecified_clause。".to_string()
     } else {
         "《建设工程质量检测管理办法》；《中华人民共和国计量法》。试验方法标准只写名称，正文禁止摘步骤。".to_string()

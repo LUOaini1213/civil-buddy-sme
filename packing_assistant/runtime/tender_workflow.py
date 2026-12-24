@@ -475,7 +475,7 @@ def run_tender_workflow(text, *, session_id, output_root, sources=None, confirme
                     ledger.finish_model(child["task_id"], answer, usage)
                     conclusions, unresolved = _validate_analysis(answer, child["evidence"])
                     child["conclusions"].extend(conclusions)
-                    child["unresolved"].extend(unresolved)
+                    child["unresolved"].extend("模型意见，未核验：" + item for item in unresolved)
                     rendered = "# 专业分析（模型意见，未核验）\n\n" + "\n".join(
                         "- " + item["text"] + " [" + ", ".join(item["evidence_refs"]) + "]" for item in conclusions)
                     document(directory / child["task_id"], "model-analysis", rendered, child)

@@ -94,6 +94,8 @@ snapshot. Remaining boundaries and their current scope are listed here:
   confirmation text in the current turn. Current Rust MCP does not advertise or accept approval arguments,
   denies high-risk tool calls, validates session IDs and enforces its launch scope. Use the interactive
   workbench for approval; do not substitute an old executable for this source.
+- **Free text over MCP.** `write_deliverable` saves whatever text the connected model sends, for a low-risk post and
+  without a mark. The gate looks at the post, not at the content.
 - **Pack-ship circuit on the steps path.** Three needs-human packing lists in a row open a process-wide circuit for
   `pack-ship__plan`. It refuses calls for 45 s, then lets one trial call through: a list that plans closes it, a
   failing one reopens it for another 45 s. No restart is needed.

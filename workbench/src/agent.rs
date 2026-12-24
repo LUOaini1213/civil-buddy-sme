@@ -367,6 +367,18 @@ pub(crate) fn tax_rate_input(blob: &str, jurisdiction: &str) -> String {
 }
 
 pub fn detect_jurisdiction(blob: &str) -> &'static str {
+    // What the user names comes first: 新加坡, Singapore, 中国, "辖区：CN". The letters inside a document number do not
+    // count ("LJZB-2026-SG-0418": SG is 施工 there). Authority names decide only when no region is named.
+    let token = regex::Regex::new(r"[A-Za-z0-9_./-]+").unwrap();
+    let text = token.replace_all(blob, |m: &regex::Captures| {
+        let t = &m[0];
+        let number = t.contains(|c: char| c.is_ascii_digit()) && t.contains(['-', '_', '/', '.']);
+        if number { " ".to_string() } else { format!(" {t} ") }
+    });
+    let named = tax_jurisdiction(&text);
+    if named != "UNSPECIFIED" {
+        return named;
+    }
     let u = blob.to_ascii_uppercase();
     if blob.contains("DUAL") || blob.contains("双辖") {
         "DUAL"
@@ -416,7 +428,7 @@ pub fn format_run_text(label: &str, run: &Run) -> String {
         return out;
     }
     if run.hitl.pending {
-        out.push_str("HITL：高风险写盘未确认。请勾选「我明白，将由持证人员签认」后再发一次。本岗未出稿。\n");
+        out.push_str("HITL：高风险写盘未确认。请在确认框键入「我明白，将由持证人员签认」后再发一次。本岗未出稿。\n");
     }
     out.push_str("\n## Runtime 步骤\n");
     for s in &run.steps {

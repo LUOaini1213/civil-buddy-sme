@@ -12,6 +12,8 @@
 #   bash deploy/lightsail/test-local.sh [<commit>]      (default: HEAD; the commit must be committed)
 #   TEST_REPO_URL=<repo to clone>   when this checkout is a git worktree whose .git points elsewhere
 set -euo pipefail
+# grep reads to the end here. With -q it stops at the first hit, curl then fails on the closed pipe, and pipefail
+# turns a right answer into a failed check now and then.
 
 SRC="$(cd "$(dirname "$0")/../.." && pwd)"
 REF="${1:-$(git -C "$SRC" rev-parse HEAD)}"
@@ -65,7 +67,7 @@ ok "GET /api/health through Caddy -> 200"
 [ "$(code -H "Authorization: Bearer wrong" "$B/api/tools")" = 401 ] || fail "/api/tools wrong token"
 [ "$(code -H "Authorization: Bearer $TOKEN" "$B/api/tools")" = 200 ] || fail "/api/tools with token"
 ok "token through Caddy: 401 without, 401 wrong, 200 with"
-curl -s "$B/" | grep -q "This server is private" || fail "landing page without token"
+curl -s "$B/" | grep "This server is private" >/dev/null || fail "landing page without token"
 ok "GET / without token -> the English landing page"
 hdrs="$(curl -s -D - -o /dev/null "$B/?token=$TOKEN")"
 echo "$hdrs" | grep -q "^HTTP/1.1 303" || fail "?token= did not redirect: $hdrs"
@@ -73,7 +75,7 @@ cookie="$(echo "$hdrs" | tr -d '\r' | sed -n 's/^[Ss]et-[Cc]ookie: \(cb_token=[^
 [ -n "$cookie" ] || fail "no cookie from ?token="
 echo "$hdrs" | grep -qi "set-cookie:.*HttpOnly" || fail "cookie not HttpOnly"
 ok "?token= -> 303 + HttpOnly cookie"
-curl -s -H "Cookie: $cookie" "$B/demo" | grep -q "Run the linked demo" || fail "/demo with cookie"
+curl -s -H "Cookie: $cookie" "$B/demo" | grep "Run the linked demo" >/dev/null || fail "/demo with cookie"
 ok "GET /demo with the cookie -> the English page"
 OUT="$WORK/demo.json" code -X POST -H "Cookie: $cookie" "$B/api/tender/link/demo" >/dev/null
 python3 - "$WORK/demo.json" <<'PY' || fail "demo route"
@@ -176,8 +178,8 @@ for _ in $(seq 1 60); do [ "$(code -k "$H/api/health")" = 200 ] && break; sleep 
 [ "$(code -k "$H/api/health")" = 200 ] || fail "HTTPS /api/health"
 [ "$(code -k "$H/api/tools")" = 401 ] || fail "HTTPS /api/tools without token"
 [ "$(code -k -H "Authorization: Bearer $TOKEN" "$H/api/tools")" = 200 ] || fail "HTTPS /api/tools with token"
-curl -sk -D - -o /dev/null "$H/?token=$TOKEN" | grep -qi "set-cookie:.*Secure" || fail "cookie over HTTPS not Secure"
-curl -sk -D - -o /dev/null "$H/api/health" | grep -qi "strict-transport-security" || fail "no HSTS"
+curl -sk -D - -o /dev/null "$H/?token=$TOKEN" | grep -i "set-cookie:.*Secure" >/dev/null || fail "cookie over HTTPS not Secure"
+curl -sk -D - -o /dev/null "$H/api/health" | grep -i "strict-transport-security" >/dev/null || fail "no HSTS"
 [ "$(code "http://localhost:${HTTP_PORT}/api/health")" = 308 ] || fail "HTTP not redirected to HTTPS"
 [ "$(ws_check "wss://localhost:${HTTPS_PORT}/ws/session/lightsail-test" "Authorization: Bearer $TOKEN")" = "ws_subscribed" ] || fail "wss"
 ok "HTTPS (internal CA): 401/200, Secure cookie, HSTS, HTTP -> 308, wss subscribed"
