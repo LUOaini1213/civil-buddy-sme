@@ -1,0 +1,1213 @@
+{
+ "set": "made-up B",
+ "files": [
+  {
+   "id": "B1",
+   "file": "b1_hk_university_laboratory.pdf",
+   "made_up": true,
+   "pages": 5,
+   "sha256": "deffd3e3281d65f720fafce153f172488f0dcfe2cb9590f0ff52e16a83293ca5",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "6 March 2026",
+        "12:00 noon"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "University Tender Box",
+        "Administration Building"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "210 days"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "120 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "no deposit"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "HK$8,000",
+        "per day"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "12 months"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "all risks",
+        "third party",
+        "employees' compensation"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "21 days"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "1 month|monthly"
+       ],
+       "pages": [
+        4
+       ]
+      },
+      {
+       "has": [
+        "5%"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "technical",
+        "30",
+        "fee",
+        "70"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "11 February 2026",
+        "3:00 p.m.",
+        "Science Centre"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "General Conditions of Contract for Building Works",
+        "1999"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "Special Conditions"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "B2",
+   "file": "b2_condominium_repainting.docx",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "3704bbf73f00086a012bd4bfe041c240f87374c98fcfefd64f27beb1e16e94ce",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "22 May 2026",
+        "5pm"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "Management Office",
+        "8 Willow Walk"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "20 weeks"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "90 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "$2,000"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "$1,000",
+        "every day|per day"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "24 months"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "7 years"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "public liability",
+        "all risks",
+        "work injury compensation"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "21 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "20%"
+       ],
+       "pages": [
+        3
+       ]
+      },
+      {
+       "has": [
+        "60%"
+       ],
+       "pages": [
+        3
+       ]
+      },
+      {
+       "has": [
+        "15%"
+       ],
+       "pages": [
+        3
+       ]
+      },
+      {
+       "has": [
+        "5%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "price",
+        "50",
+        "past jobs",
+        "30",
+        "programme",
+        "20"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "27 April 2026",
+        "10am",
+        "guardhouse"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "SIA Conditions of Contract for Minor Works 2012"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "B3",
+   "file": "b3_nec_flood_wall.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "2ef6a2d7fcaeead549989b2f22fa1f8a7cefd105b05e588072d5f94d46cd390f",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "8 May 2026",
+        "17:00"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "deltariver.example|Delta-River e-sourcing"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "30 November 2026"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "6 July 2026"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "90 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "not required"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "parent company"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "£2,500",
+        "per day"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "52 weeks"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "4 weeks"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "damage to property",
+        "bodily injury"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "21 days"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "1 month"
+       ],
+       "pages": [
+        4
+       ]
+      },
+      {
+       "has": [
+        "3%"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "quality",
+        "70",
+        "price",
+        "30"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "programme and method"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "between 13 and 17 April 2026|by appointment"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "NEC4 Engineering and Construction Contract"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "B4",
+   "file": "b4_nit_hostel_block.pdf",
+   "made_up": true,
+   "pages": 3,
+   "sha256": "c2f2b10eb2145f5dc380a169bd4804479a9bd31837dafa43016d54e2ed14dd18",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "24 August 2026",
+        "15:00"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "etenders-ranipettai.example|e-procurement portal"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "15 months"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "120 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "Rs. 12,80,000"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "3%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "2.5%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "1.5%",
+        "per month"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "24 months"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "Employees' Compensation",
+        "All Risk"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "monthly"
+       ],
+       "pages": [
+        3
+       ]
+      },
+      {
+       "has": [
+        "2.5%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "lowest bidder"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "5 August 2026",
+        "11:30"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "General Conditions of Contract 2023"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "B5",
+   "file": "b5_us_federal_janitorial.pdf",
+   "made_up": true,
+   "pages": 5,
+   "sha256": "ea19e4d812544cb04002fdd5e4f269c45bb203a19cbb7d4eb22595a846126148",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "June 22, 2026",
+        "4:00 PM"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "contracting.officer@northgate.example"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "12 months|12-month"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "October 1, 2026"
+       ],
+       "pages": [
+        3
+       ]
+      },
+      {
+       "has": [
+        "September 30, 2027"
+       ],
+       "pages": [
+        3
+       ]
+      },
+      {
+       "has": [
+        "option"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "60 days"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "no bid guarantee"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "no performance or payment bond|no bid guarantee and no performance"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "absent": true
+    },
+    "defects_liability": {
+     "absent": true
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "workers' compensation",
+        "employer's liability",
+        "general liability"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "month"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "lowest price technically acceptable"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "staffing plan"
+       ],
+       "pages": [
+        5
+       ]
+      },
+      {
+       "has": [
+        "past performance"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "June 3, 2026",
+        "10:00 AM",
+        "front gate"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "FAR 52.212-4"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "B6",
+   "file": "b6_museum_display_quotation.pdf",
+   "made_up": true,
+   "pages": 2,
+   "sha256": "b868d8b3fc9b52435e4f6d0e6258fdc8c2e6b6a26fad515846bc69c7d01aa3e8",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "30 June 2026",
+        "1700 hrs"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "procurement@museumoftin.example"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "8 weeks"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "60 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "absent": true
+    },
+    "liquidated_damages": {
+     "absent": true
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "18 months"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "absent": true
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "40%"
+       ],
+       "pages": [
+        2
+       ]
+      },
+      {
+       "has": [
+        "60%"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "best value"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "price, make and delivery time"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "absent": true
+    },
+    "conditions": {
+     "absent": true
+    }
+   }
+  }
+ ]
+}

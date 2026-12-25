@@ -1,0 +1,985 @@
+{
+ "set": "made-up E",
+ "files": [
+  {
+   "id": "E1",
+   "file": "e1_condo_lifts.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "493df7561cd029f21f9e4c27bf5115adbd4afbed8302b37c1fae76322c062b6e",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "25 September 2026",
+        "3.00 pm|3:00 pm|3pm"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "tender box",
+        "7 Juniper Road"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "9 months"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "4 months"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "$1,000"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "fifty hundred dollars",
+        "each day"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "18 months"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "public liability",
+        "all risks",
+        "work injury"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "absent": true
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "5 September 2026",
+        "10.00 am",
+        "guard house"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "SIA Articles and Conditions of Building Contract"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "E2",
+   "file": "e2_navy_paving.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "522c51cb438a57be2db041ba3949ab2c168ac2684ca4afded4e3c0fca1bed23e",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "June 9, 2026",
+        "1:00 PM|1:00 p.m."
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "paving@fortalder.example"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "120 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "90 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "20%"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "100%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "$412",
+        "each calendar day"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "$500"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "1 year"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "general liability",
+        "workers"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "14 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "lowest priced"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "May 19, 2026",
+        "9:00 AM|9:00 a.m."
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "absent": true
+    }
+   }
+  },
+  {
+   "id": "E3",
+   "file": "e3_hospital_beds.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "1b2b8a4b5f2ce80e7835f1266304637b26156d1e29fc923692a2add06de0b9f3",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "3 July 2026",
+        "5:00 pm|5.00 pm|17:00|5pm"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "eTenders"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "10 weeks"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "6 months"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "absent": true
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "0.5%",
+        "every full week"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "5%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "5 years"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "product liability",
+        "public liability"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "quality",
+        "45%",
+        "cost",
+        "35%",
+        "delivery",
+        "20%"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "absent": true
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "Terms and Conditions"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "E4",
+   "file": "e4_arts_festival.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "d9d0a5ff37b423fd5482cdce6a877b1c60bb2a41516932f55f1b9583a50ff25d",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "12 March 2027",
+        "6.00 pm|6:00 pm|6pm|1800"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "tenders@lanternarts.example"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "2 May 2027"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "30 April 2027"
+       ],
+       "pages": [
+        3
+       ]
+      },
+      {
+       "has": [
+        "28 April 2027"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "60 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "5%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "$2,000",
+        "each hour"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "absent": true
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "public liability"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "50%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "price",
+        "40%",
+        "design",
+        "experience",
+        "20%"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "26 February 2027",
+        "11.00 am|11:00 am|11am"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "general terms"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "E5",
+   "file": "e5_town_painting.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "b7873c1c57647c40efe04ec431261a9e3e700daa299eb8395c73d04789a52e2f",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "20 May 2027",
+        "12.00 noon|12 noon|12:00 noon|noon"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "absent": true
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "12 months"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "180 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "$10,000"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "5%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "600",
+        "per day"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "5 years"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "public liability",
+        "work injury",
+        "all risks"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "35 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "price",
+        "70",
+        "quality",
+        "30"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "27 April 2027",
+        "2.30 pm|2:30 pm"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "Public Sector Standard Conditions of Contract",
+        "2020"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "E6",
+   "file": "e6_college_bus.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "25bd5d33bd16e2ce3fa3a3220732d887d2c17f892aac53ffdddb904fe6b6360b",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "14 August 2026",
+        "11:00|11h00"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "bid box",
+        "4 College Drive"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "36 months"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "120 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "absent": true
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "R1,500"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "absent": true
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "passenger liability"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "price",
+        "80",
+        "specific goals",
+        "20"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "28 July 2026",
+        "10:00|10h00"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "General Conditions of Contract"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,972 @@
+{
+ "set": "made-up A",
+ "files": [
+  {
+   "id": "A1",
+   "file": "a1_town_council_cleaning.docx",
+   "made_up": true,
+   "pages": 5,
+   "sha256": "4f2a94f16bccd4d8c8a3a7eee5e4aa50919b55261c42a03ee020b3cdd15b5484",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "14 July 2026",
+        "4.00 p.m."
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "Tender Box No. 2",
+        "Block 300 Larkspur Avenue 3"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "3 years"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "further years"
+       ],
+       "pages": [
+        4
+       ]
+      },
+      {
+       "has": [
+        "1 October 2026"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "4 months"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "S$5,000"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "5%"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "S$300",
+        "each day|per day"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "absent": true
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "public liability",
+        "work injury compensation"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "month"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "price",
+        "60",
+        "track record",
+        "25",
+        "manpower",
+        "15"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "30 June 2026",
+        "10.30 a.m."
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "General Conditions"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "Special Conditions"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "A2",
+   "file": "a2_statutory_board_building.pdf",
+   "made_up": true,
+   "pages": 5,
+   "sha256": "aa8498425176ca7e198f1825f4ebb70bae0440449fa80f29ce88d6467131cbac",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "9 March 2026",
+        "1600 hrs"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "GeBIZ"
+       ],
+       "pages": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "14 months"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "6 months"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "5%"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "S$4,500",
+        "per day"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "12 months"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "third party",
+        "all risks",
+        "work injury compensation"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "35 days"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "monthly"
+       ],
+       "pages": [
+        4
+       ]
+      },
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "price",
+        "70%",
+        "quality",
+        "30%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "10 February 2026",
+        "2.30 pm",
+        "Microsoft Teams"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "Public Sector Standard Conditions of Contract",
+        "2020"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "Particular Conditions"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "A3",
+   "file": "a3_uk_grounds_services.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "ba70c7c6814e21aa1c0ab875b9d8d570074fb157191b2dfaacbdec6c524feff3",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "15 May 2026",
+        "12:00 noon"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "procure.brackenford.example|portal"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "4 years"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "24 months"
+       ],
+       "pages": [
+        4
+       ]
+      },
+      {
+       "has": [
+        "1 September 2026"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "120 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "does not ask for a performance bond|not ask"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "absent": true
+    },
+    "defects_liability": {
+     "absent": true
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "employers' liability",
+        "public liability",
+        "professional indemnity"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "price",
+        "40%",
+        "service delivery",
+        "35%",
+        "social value",
+        "15%",
+        "environmental sustainability",
+        "10%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "no site visit"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "Standard Terms and Conditions for the Purchase of Services"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "A4",
+   "file": "a4_bank_funded_road.pdf",
+   "made_up": true,
+   "pages": 5,
+   "sha256": "ba5e8567831512f25d331135c76bd5ab8f02b0b56ab38140c0fd3b123f7c4d3f",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "18 February 2026",
+        "10:00"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "Room 210",
+        "14 Harbour Street"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "540 days"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "150 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "US$ 120,000"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "10 percent"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "0.05%",
+        "per day"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "365 days"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "insurance of the works",
+        "third party"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "56 days"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "15%"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "lowest evaluated cost|lowest evaluated"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "21 January 2026",
+        "11:00",
+        "Roads Directorate"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "site visit will not be organised"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "FIDIC|Conditions of Contract for Construction",
+        "2017"
+       ],
+       "pages": [
+        5
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "A5",
+   "file": "a5_us_city_sewer.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "506be48801c2168aa06bf688b71a9fb365fc874a85fc8fdf44a8f49deba8bcb1",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "March 12, 2026",
+        "2:00 PM"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "City Clerk",
+        "200 Forge Street"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "180 calendar days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "210 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "60 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "5%"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "100%"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "$1,000",
+        "each calendar day|per day|each day"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "1 year"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "general liability",
+        "automobile liability",
+        "workers' compensation"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "month"
+       ],
+       "pages": [
+        3
+       ]
+      },
+      {
+       "has": [
+        "5%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "lowest responsive and responsible bidder|lowest responsive"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "February 24, 2026",
+        "9:00 AM",
+        "Public Works Building"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "EJCDC C-700|Standard General Conditions of the Construction Contract"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

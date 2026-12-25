@@ -21,6 +21,7 @@ civil "整理日报，日期：5月6日，部位：东桥3号墩，天气：晴�
 civil exec "packing.csv 要几个柜"                  # 点名文件夹里的装箱单：装箱引擎真算，留下 pack-plan.md
 civil exec "解析招标 招标文件.docx"                 # 解析的是那份文件，不是这句话
 civil exec "全面检查投标响应：招标文件.docx 投标响应.docx"   # 逐条对照，数值对不上的单列；角色只从文件名读
+civil terms tender.pdf                             # 英文招标文件的 13 个条款：值、原文、页码，没有就写 not found（不进作业文件夹，只打印；2026-12-25 加的，在黑客松提交和获奖之后）
 civil exec - < 任务.txt                            # 任务从标准输入读
 civil exec --jsonl "……" > turn.jsonl               # 逐行 JSON 事件：thread.started → turn.started → item.* → turn.completed
 civil exec -o 回复.txt "……"                        # 最终回复另存

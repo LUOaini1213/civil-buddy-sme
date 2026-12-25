@@ -1400,6 +1400,12 @@ def run_tender_pipeline(
         handoff = parsed.get("handoff") or build_handoff(reqs, duration_days=parsed.get("duration_days"))
         outline = build_tech_outline_from_handoff(handoff, project_name=project_name)
         extract_table = build_workbench_extract_table(parsed, project_name=project_name)
+        from packing_assistant.tools.english_terms import draft_section
+
+        english = draft_section(text)       # "" for a Chinese tender: its table stays as it is
+        if english:
+            head, mark, rest = extract_table.partition("\n## ")
+            extract_table = f"{head}\n{english}{mark}{rest}"
         package = build_response_package(
             matrix=matrix,
             packing_summary=packing_summary,
