@@ -240,7 +240,7 @@ The link is built on a local-first agent workbench:
   its exact words and page, or "not found". **Added on 25 December 2026, after the NUS-ISS hackathon submission (release
   [v0.7.0](https://github.com/LUOaini1213/civil-buddy-sme/tree/v0.7.0)) and after the prize; it is not part of what was judged.**
   One test on three real tenders chosen by hand, with an earlier frozen version: by the rules alone 26 of 39 answers were correct (9 of them a
-  right "not found"), 8 partly right and 5 missed, one of these a closing date. The answer key was written by an AI agent and checked by no person. How to use it,
+  right "not found"), 8 partly right and 5 missed, one of these a closing date. The answer key was written by an AI agent and checked by the project owner after the run. How to use it,
   the default setting (it also asks a small model on the same computer, if one is running) and what it cannot do:
   [real-tender.md, section 4](docs/civil-buddy/real-tender.md#4-english-tenders-13-terms).
 

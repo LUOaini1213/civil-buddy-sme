@@ -204,7 +204,7 @@ and after the prize. It is not part of what was judged.** It was built and teste
 （**这一节的功能是 2026 年 12 月 25 日加进本仓的，在 NUS-ISS 黑客松提交（发布版 v0.7.0）和获奖之后，不在评审过的内容里。** 它在开发仓 civil-buddy 里做、在那里测，再搬过来。）
 
 （英文招标文件的 13 个条款。三份没见过的真实文件只测过一次，默认设置下 39 个条款里完整找对 18、部分对 8、错 0、正确的 not found 9、漏 4，
-漏掉的里面有一份的截止时间。文件是手工挑的，标准答案是 AI 写的，没有人核过；业主是一家博物馆和两家慈善机构，不是 GeBIZ 上的文件。）
+漏掉的里面有一份的截止时间。文件是手工挑的，标准答案是 AI 写的，跑完后项目负责人逐条核过，另有三个 AI 不看答案重读了一遍，没有一项不同；业主是一家博物馆和两家慈善机构，不是 GeBIZ 上的文件。）
 
 `civil terms tender.pdf` (or a .docx) looks for: closing date and time, place of submission, contract period, tender validity, tender deposit, performance
 bond, liquidated damages, defects liability period, insurance, payment, award criteria, site briefing, conditions of contract.
@@ -231,7 +231,7 @@ What this test cannot show:
 
 - It is **three files, chosen by hand** after a word search had found most of the main terms in them. It is not a random sample.
 - They are **not from GeBIZ**. The owners are a museum and two charities.
-- **An AI agent wrote the answer key** from the PDFs, before the run. **No person has checked** the key or the scores.
+- **An AI agent wrote the answer key** from the PDFs, before the run. After the run, the project owner checked all 39 answers against pictures of the pages and accepted them. Three other AI agents then read the files again without seeing the key: no answer differed, five differed in small points. The scores stay as they were.
 - Some grades are kind. A stricter reader would count 24 or 21 of 39 as correct; the reasons are in the
   [benchmark](../../test/benchmarks/english_terms/README.md).
 

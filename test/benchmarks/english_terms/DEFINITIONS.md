@@ -110,6 +110,6 @@ The final run:
 
 ## 6 Notes added after the final run (2026-12-25)
 
-- Section 3 says that a person writes the key. For the final run an **AI agent** wrote it, and no person has checked it. The definitions and the grades above are as they were.
+- Section 3 says that a person writes the key. For the final run an **AI agent** wrote it, before the run. The project owner checked it after the run (25 December 2026) and changed nothing. The definitions and the grades above are as they were.
 - The three final files are in `known_files.json` now. A score on them is development from here on.
 - The reader also gives `places` (the words of each page) and, for a term not found, `look` (pages where words of that kind stand). Neither is scored.

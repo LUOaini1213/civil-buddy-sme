@@ -57,7 +57,7 @@ tool. The reader was changed afterwards (see below): the numbers here are those 
   in each. Not a random sample. The owners are a museum and two charities, not the owner of the build files. They are **not from GeBIZ**.
 - **The answer key was written by an AI agent** that read the 142 pages. It had not run the reader or read its code; the key was finished after the
   reader was fixed and before the run. Another AI agent built the reader, a third ran the test; agents of one kind
-  may share blind spots. **No person has checked the key or the scores.**
+  may share blind spots. After the run, the project owner checked all 39 answers against pictures of the pages and accepted them. Three other AI agents then read the files again without seeing the key: no answer differed, five differed in small points. The scores stay as they were.
 - The key writer knew how the scorer compares words, and wrote the pieces of the key so that the scorer can read them.
 
 The scorer ran unchanged; a small script around it kept a copy of the reader's answers outside the repository, and the second table is made from that copy.
