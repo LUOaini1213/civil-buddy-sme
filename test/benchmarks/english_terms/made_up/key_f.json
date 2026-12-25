@@ -1,0 +1,979 @@
+{
+ "set": "made-up F",
+ "files": [
+  {
+   "id": "F1",
+   "file": "f1_theatre_seats.pdf",
+   "made_up": true,
+   "pages": 5,
+   "sha256": "78481f4ef94219080010bf0e0254b45924dcba1c7463a50db2e2bc6302f9afcd",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "15 February 2027",
+        "5.00 pm"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "Tender Box",
+        "2 Harbour Walk"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "30 June 2027"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "120 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "no tender deposit"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "1%",
+        "each week"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "3 years"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "public liability",
+        "work injury compensation"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "30%"
+       ],
+       "pages": [
+        4
+       ]
+      },
+      {
+       "has": [
+        "70%"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "price",
+        "50%",
+        "comfort and design",
+        "30%",
+        "delivery programme",
+        "20%"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "28 January 2027",
+        "3.00 pm",
+        "stage door"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "Conditions of Contract for the Supply of Goods"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "F2",
+   "file": "f2_school_canteen.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "6bbc978848660142f38e09cf5b53e171ab5b8f03fd6904e2bc2992f53ae4b8ff",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "9 October 2026",
+        "4 pm"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "canteen@ridgeview.example"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "3 years"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "1 January 2027"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "90 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "3 months"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "absent": true
+    },
+    "defects_liability": {
+     "absent": true
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "public liability",
+        "fire insurance"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "absent": true
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "food quality",
+        "40",
+        "price of meals",
+        "hygiene record",
+        "20"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "1 October 2026",
+        "3 pm"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "absent": true
+    }
+   }
+  },
+  {
+   "id": "F3",
+   "file": "f3_airport_cleaning.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "6a89663c73e3335aab4a3c765fdeaea7137d530634b224306b13df030fe9fbd1",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "23 March 2027",
+        "2:00 pm"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "tenders.kingsford.example|e-tendering website"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "3 years"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "1 July 2027"
+       ],
+       "pages": [
+        3
+       ]
+      },
+      {
+       "has": [
+        "1 year"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "6 months"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "$75,000"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "absent": true
+    },
+    "defects_liability": {
+     "absent": true
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "public liability",
+        "workers compensation",
+        "motor vehicle"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "capability",
+        "35%",
+        "price",
+        "40%",
+        "safety",
+        "25%"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "2 March 2027",
+        "10:00 am",
+        "terminal meeting room"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "AS 4910-2002"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "F4",
+   "file": "f4_bridge_painting.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "8a0194164033e9da7ab9903ff728aa6f9c42af755d19e08a6e2570682c2007b8",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "16 April 2027",
+        "noon"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "ProContract"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "29 October 2027"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "13 weeks"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "£1,250",
+        "per day"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "104 weeks"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "damage to property",
+        "injury to persons"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "3 weeks"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "14 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "price",
+        "60%",
+        "quality",
+        "40%"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "no organised site visit"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "NEC4 Engineering and Construction Short Contract"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "F5",
+   "file": "f5_village_wells.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "0298daf2babeafcef759c7d0eb7006f9eb41ea3c1e02fd1d5faa02a819b39ab1",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "7 May 2027",
+        "10:30"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "Room 12",
+        "Ministry of Rural Water"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "8 months"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "90 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "USD 15,000"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "5%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "0.1%",
+        "per day"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "365 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "all risks",
+        "third-party insurance"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "28 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "lowest responsive bid"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "16 April 2027",
+        "14:00",
+        "Ministry"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "FIDIC Short Form of Contract"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "F6",
+   "file": "f6_office_move.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "608e5165210ce1062a9663b203242379a4db2201557b0000d3ac855a1a08b750",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "22 June 2026",
+        "close of business"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "moves@greenfieldcu.example"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "19 July 2026"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "absent": true
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "absent": true
+    },
+    "liquidated_damages": {
+     "absent": true
+    },
+    "defects_liability": {
+     "absent": true
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "goods in transit",
+        "public liability"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "14 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "price, quality"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "10 June 2026",
+        "9:30 am"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "absent": true
+    }
+   }
+  }
+ ]
+}

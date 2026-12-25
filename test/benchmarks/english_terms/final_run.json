@@ -1,0 +1,225 @@
+{
+ "set": "final files",
+ "commit": "4ce603e7e30c513a2022319f510747e1a1c027d3",
+ "begun": "2026-12-25T18:39:24",
+ "finished": "2026-12-25T18:40:53",
+ "sha256": [
+  "1b2fe0090ff983987eba3f996397cd3cd46bf7fdf6116bb789510368d6164e05",
+  "ed590372ed14f3debdbc73373c5021de8380fe091323727db21f3d1efeeb33dd",
+  "58be7d52fc5996ebdf38d147cf20e89202401f329bfe06a561332747d06cd2e2"
+ ],
+ "key_sha256": "352f79339d1e645da94a9ea5e9e5f10c05e2d1d382cb9e08e66c411fe09c4c4d",
+ "files": [
+  {
+   "id": "KSL-2025-004",
+   "owner": "KidStart Singapore Ltd",
+   "link": "https://kidstart.sg/wp-content/uploads/2025/07/ITT-for-Office-Lease-Consultancy-Services-23-Jul-2025.pdf",
+   "pages": 34,
+   "sha256": "1b2fe0090ff983987eba3f996397cd3cd46bf7fdf6116bb789510368d6164e05"
+  },
+  {
+   "id": "SHF-2018-001",
+   "owner": "Singapore Heart Foundation",
+   "link": "https://www.myheart.org.sg/wp-content/uploads/2022/01/Tender-specs-for-SHF-ITT-2018-001-Final.pdf",
+   "pages": 24,
+   "sha256": "ed590372ed14f3debdbc73373c5021de8380fe091323727db21f3d1efeeb33dd"
+  },
+  {
+   "id": "SAM-2026-0005",
+   "owner": "Singapore Art Museum",
+   "link": "https://www.singaporeartmuseum.sg/about",
+   "pages": 84,
+   "sha256": "58be7d52fc5996ebdf38d147cf20e89202401f329bfe06a561332747d06cd2e2"
+  }
+ ],
+ "runs": [
+  {
+   "setting": "default (model on)",
+   "total": {
+    "right": 18,
+    "partly right": 8,
+    "wrong": 0,
+    "right \"not found\"": 9,
+    "wrong \"not found\"": 4
+   },
+   "terms": 39,
+   "files": [
+    {
+     "id": "KSL-2025-004",
+     "seconds": 16.1,
+     "counts": {
+      "right": 6,
+      "partly right": 3,
+      "wrong": 0,
+      "right \"not found\"": 4,
+      "wrong \"not found\"": 0
+     },
+     "grades": {
+      "closing": "right",
+      "submission": "partly right",
+      "period": "right",
+      "validity": "right",
+      "tender_deposit": "right \"not found\"",
+      "performance_security": "right \"not found\"",
+      "liquidated_damages": "right",
+      "defects_liability": "right \"not found\"",
+      "insurance": "right \"not found\"",
+      "payment": "partly right",
+      "award_criteria": "right",
+      "briefing": "partly right",
+      "conditions": "right"
+     },
+     "mode": "rules, then the local model gemma3:4b asked about 4 term(s) the rules did not find: 0 proposal(s), 0 term(s) kept after the check"
+    },
+    {
+     "id": "SHF-2018-001",
+     "seconds": 36.9,
+     "counts": {
+      "right": 4,
+      "partly right": 4,
+      "wrong": 0,
+      "right \"not found\"": 3,
+      "wrong \"not found\"": 2
+     },
+     "grades": {
+      "closing": "right",
+      "submission": "partly right",
+      "period": "partly right",
+      "validity": "right",
+      "tender_deposit": "right \"not found\"",
+      "performance_security": "right \"not found\"",
+      "liquidated_damages": "right",
+      "defects_liability": "wrong \"not found\"",
+      "insurance": "right \"not found\"",
+      "payment": "partly right",
+      "award_criteria": "wrong \"not found\"",
+      "briefing": "partly right",
+      "conditions": "right"
+     },
+     "mode": "rules, then the local model gemma3:4b asked about 6 term(s) the rules did not find: 1 proposal(s), 1 term(s) kept after the check"
+    },
+    {
+     "id": "SAM-2026-0005",
+     "seconds": 29.9,
+     "counts": {
+      "right": 8,
+      "partly right": 1,
+      "wrong": 0,
+      "right \"not found\"": 2,
+      "wrong \"not found\"": 2
+     },
+     "grades": {
+      "closing": "wrong \"not found\"",
+      "submission": "right",
+      "period": "right",
+      "validity": "right",
+      "tender_deposit": "right \"not found\"",
+      "performance_security": "right",
+      "liquidated_damages": "right",
+      "defects_liability": "right",
+      "insurance": "right \"not found\"",
+      "payment": "partly right",
+      "award_criteria": "right",
+      "briefing": "wrong \"not found\"",
+      "conditions": "right"
+     },
+     "mode": "rules, then the local model gemma3:4b asked about 4 term(s) the rules did not find: 0 proposal(s), 0 term(s) kept after the check"
+    }
+   ]
+  },
+  {
+   "setting": "second, for comparison (model off)",
+   "total": {
+    "right": 17,
+    "partly right": 8,
+    "wrong": 0,
+    "right \"not found\"": 9,
+    "wrong \"not found\"": 5
+   },
+   "terms": 39,
+   "files": [
+    {
+     "id": "KSL-2025-004",
+     "seconds": 1.7,
+     "counts": {
+      "right": 6,
+      "partly right": 3,
+      "wrong": 0,
+      "right \"not found\"": 4,
+      "wrong \"not found\"": 0
+     },
+     "grades": {
+      "closing": "right",
+      "submission": "partly right",
+      "period": "right",
+      "validity": "right",
+      "tender_deposit": "right \"not found\"",
+      "performance_security": "right \"not found\"",
+      "liquidated_damages": "right",
+      "defects_liability": "right \"not found\"",
+      "insurance": "right \"not found\"",
+      "payment": "partly right",
+      "award_criteria": "right",
+      "briefing": "partly right",
+      "conditions": "right"
+     },
+     "mode": "rules only: no model was used"
+    },
+    {
+     "id": "SHF-2018-001",
+     "seconds": 0.9,
+     "counts": {
+      "right": 3,
+      "partly right": 4,
+      "wrong": 0,
+      "right \"not found\"": 3,
+      "wrong \"not found\"": 3
+     },
+     "grades": {
+      "closing": "right",
+      "submission": "partly right",
+      "period": "partly right",
+      "validity": "right",
+      "tender_deposit": "right \"not found\"",
+      "performance_security": "right \"not found\"",
+      "liquidated_damages": "right",
+      "defects_liability": "wrong \"not found\"",
+      "insurance": "right \"not found\"",
+      "payment": "partly right",
+      "award_criteria": "wrong \"not found\"",
+      "briefing": "partly right",
+      "conditions": "wrong \"not found\""
+     },
+     "mode": "rules only: no model was used"
+    },
+    {
+     "id": "SAM-2026-0005",
+     "seconds": 3.3,
+     "counts": {
+      "right": 8,
+      "partly right": 1,
+      "wrong": 0,
+      "right \"not found\"": 2,
+      "wrong \"not found\"": 2
+     },
+     "grades": {
+      "closing": "wrong \"not found\"",
+      "submission": "right",
+      "period": "right",
+      "validity": "right",
+      "tender_deposit": "right \"not found\"",
+      "performance_security": "right",
+      "liquidated_damages": "right",
+      "defects_liability": "right",
+      "insurance": "right \"not found\"",
+      "payment": "partly right",
+      "award_criteria": "right",
+      "briefing": "wrong \"not found\"",
+      "conditions": "right"
+     },
+     "mode": "rules only: no model was used"
+    }
+   ]
+  }
+ ]
+}

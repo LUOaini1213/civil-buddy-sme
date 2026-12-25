@@ -1,0 +1,295 @@
+{
+ "note": "Files score.py scores without --final: development only. The real ones are not in the repository; their text belongs to their owners. The three with final_run_done were sealed until the final run of 2026-12-25 and are known since: a later score on them is no result.",
+ "files": [
+  {
+   "id": "SCCC-2026-001",
+   "owner": "Singapore Chinese Cultural Centre",
+   "link": "https://singaporeccc.org.sg/tenders-quotations/",
+   "pages": 47,
+   "sha256": "06cc0e3f14aa8f43591b745048dc8f3ea60977973430b03f965388a6de00df5d"
+  },
+  {
+   "id": "SCCC-2026-002",
+   "owner": "Singapore Chinese Cultural Centre",
+   "link": "https://singaporeccc.org.sg/tenders-quotations/",
+   "pages": 38,
+   "sha256": "6a01699b5abea6bfe8c6ba57a82a724f51bd10b6d5dec53342f345306b082c8b"
+  },
+  {
+   "id": "SCCC-2026-003",
+   "owner": "Singapore Chinese Cultural Centre",
+   "link": "https://singaporeccc.org.sg/tenders-quotations/",
+   "pages": 55,
+   "sha256": "90432ddc57083e6cd35264a5d6b8bbc5bf657c9169a46d53f65a1d611c467fb6"
+  },
+  {
+   "id": "KSL-2025-004",
+   "owner": "KidStart Singapore Ltd",
+   "link": "https://kidstart.sg/wp-content/uploads/2025/07/ITT-for-Office-Lease-Consultancy-Services-23-Jul-2025.pdf",
+   "pages": 34,
+   "sha256": "1b2fe0090ff983987eba3f996397cd3cd46bf7fdf6116bb789510368d6164e05",
+   "final_run_done": "2026-12-25"
+  },
+  {
+   "id": "SHF-2018-001",
+   "owner": "Singapore Heart Foundation",
+   "link": "https://www.myheart.org.sg/wp-content/uploads/2022/01/Tender-specs-for-SHF-ITT-2018-001-Final.pdf",
+   "pages": 24,
+   "sha256": "ed590372ed14f3debdbc73373c5021de8380fe091323727db21f3d1efeeb33dd",
+   "final_run_done": "2026-12-25"
+  },
+  {
+   "id": "SAM-2026-0005",
+   "owner": "Singapore Art Museum",
+   "link": "https://www.singaporeartmuseum.sg/about",
+   "pages": 84,
+   "sha256": "58be7d52fc5996ebdf38d147cf20e89202401f329bfe06a561332747d06cd2e2",
+   "final_run_done": "2026-12-25"
+  },
+  {
+   "id": "A1",
+   "made_up": true,
+   "file": "a1_town_council_cleaning.docx",
+   "pages": 5,
+   "sha256": "4f2a94f16bccd4d8c8a3a7eee5e4aa50919b55261c42a03ee020b3cdd15b5484"
+  },
+  {
+   "id": "A2",
+   "made_up": true,
+   "file": "a2_statutory_board_building.pdf",
+   "pages": 5,
+   "sha256": "aa8498425176ca7e198f1825f4ebb70bae0440449fa80f29ce88d6467131cbac"
+  },
+  {
+   "id": "A3",
+   "made_up": true,
+   "file": "a3_uk_grounds_services.pdf",
+   "pages": 4,
+   "sha256": "ba70c7c6814e21aa1c0ab875b9d8d570074fb157191b2dfaacbdec6c524feff3"
+  },
+  {
+   "id": "A4",
+   "made_up": true,
+   "file": "a4_bank_funded_road.pdf",
+   "pages": 5,
+   "sha256": "ba5e8567831512f25d331135c76bd5ab8f02b0b56ab38140c0fd3b123f7c4d3f"
+  },
+  {
+   "id": "A5",
+   "made_up": true,
+   "file": "a5_us_city_sewer.pdf",
+   "pages": 4,
+   "sha256": "506be48801c2168aa06bf688b71a9fb365fc874a85fc8fdf44a8f49deba8bcb1"
+  },
+  {
+   "id": "B1",
+   "made_up": true,
+   "file": "b1_hk_university_laboratory.pdf",
+   "pages": 5,
+   "sha256": "deffd3e3281d65f720fafce153f172488f0dcfe2cb9590f0ff52e16a83293ca5"
+  },
+  {
+   "id": "B2",
+   "made_up": true,
+   "file": "b2_condominium_repainting.docx",
+   "pages": 4,
+   "sha256": "3704bbf73f00086a012bd4bfe041c240f87374c98fcfefd64f27beb1e16e94ce"
+  },
+  {
+   "id": "B3",
+   "made_up": true,
+   "file": "b3_nec_flood_wall.pdf",
+   "pages": 4,
+   "sha256": "2ef6a2d7fcaeead549989b2f22fa1f8a7cefd105b05e588072d5f94d46cd390f"
+  },
+  {
+   "id": "B4",
+   "made_up": true,
+   "file": "b4_nit_hostel_block.pdf",
+   "pages": 3,
+   "sha256": "c2f2b10eb2145f5dc380a169bd4804479a9bd31837dafa43016d54e2ed14dd18"
+  },
+  {
+   "id": "B5",
+   "made_up": true,
+   "file": "b5_us_federal_janitorial.pdf",
+   "pages": 5,
+   "sha256": "ea19e4d812544cb04002fdd5e4f269c45bb203a19cbb7d4eb22595a846126148"
+  },
+  {
+   "id": "B6",
+   "made_up": true,
+   "file": "b6_museum_display_quotation.pdf",
+   "pages": 2,
+   "sha256": "b868d8b3fc9b52435e4f6d0e6258fdc8c2e6b6a26fad515846bc69c7d01aa3e8"
+  },
+  {
+   "id": "C1",
+   "made_up": true,
+   "file": "c1_hospital_catering.pdf",
+   "pages": 4,
+   "sha256": "632deebdda952431a4c45a1c662bfef47e8ea313f7c58ad57688d53995b16099"
+  },
+  {
+   "id": "C2",
+   "made_up": true,
+   "file": "c2_school_solar.pdf",
+   "pages": 4,
+   "sha256": "5594d6de85d9403c9156694121a854c3a3498905bf708108e064f96a7042c809"
+  },
+  {
+   "id": "C3",
+   "made_up": true,
+   "file": "c3_port_dredging.pdf",
+   "pages": 4,
+   "sha256": "7ba38f7f68a1053c74fe609777c76a3669e3dd97930de64503a8aac041ca15e9"
+  },
+  {
+   "id": "C4",
+   "made_up": true,
+   "file": "c4_library_software.pdf",
+   "pages": 4,
+   "sha256": "80cc57f63963ee0383c13c0cd19f0dd435231b72a584e32e4d6af20fa883f22a"
+  },
+  {
+   "id": "C5",
+   "made_up": true,
+   "file": "c5_county_bridge.pdf",
+   "pages": 4,
+   "sha256": "b9c7f45f0cd565f02ce0a13d1953e23aaf29b2bd4fee9a78588f7b0b21bd8e6a"
+  },
+  {
+   "id": "C6",
+   "made_up": true,
+   "file": "c6_temple_roof_quote.pdf",
+   "pages": 3,
+   "sha256": "9ba3a840e8adb7ffd768a7fd7a50a5b2728143e78fb2ffa452ed4137ab887f9b"
+  },
+  {
+   "id": "D1",
+   "made_up": true,
+   "file": "d1_polytechnic_guards.pdf",
+   "pages": 5,
+   "sha256": "d0a1534d36fd91d4e7e26ff9498c6d4cba4119a96878368846a97ccd8d0fd8f1"
+  },
+  {
+   "id": "D2",
+   "made_up": true,
+   "file": "d2_museum_consultant.pdf",
+   "pages": 5,
+   "sha256": "fd16ef5085805b173dafe1902b2f7a5b6f6aeb7101fc701b3ffc90b3507b2672"
+  },
+  {
+   "id": "D3",
+   "made_up": true,
+   "file": "d3_council_market.pdf",
+   "pages": 5,
+   "sha256": "2b262bc26974f4f84f9dcb3f74e7dd49c766f6fcc250acf0b2e95a2fa8222b3d"
+  },
+  {
+   "id": "D4",
+   "made_up": true,
+   "file": "d4_shire_playground.pdf",
+   "pages": 5,
+   "sha256": "a92866ba35fd7ac23b6c3adf4667034aa0ab6a35903d51b57823be521da099aa"
+  },
+  {
+   "id": "D5",
+   "made_up": true,
+   "file": "d5_housing_kitchens.pdf",
+   "pages": 5,
+   "sha256": "ae077ebf89ccd49cb953f0d1d69ad5b1c0b186bf530aa6e30fba8d153741e7a7"
+  },
+  {
+   "id": "D6",
+   "made_up": true,
+   "file": "d6_lab_microscope.pdf",
+   "pages": 5,
+   "sha256": "50621c1650330b713ba1be87c2543a07927dc6ad362b56e758c3bf7f4e7da85d"
+  },
+  {
+   "id": "E1",
+   "made_up": true,
+   "file": "e1_condo_lifts.pdf",
+   "pages": 4,
+   "sha256": "493df7561cd029f21f9e4c27bf5115adbd4afbed8302b37c1fae76322c062b6e"
+  },
+  {
+   "id": "E2",
+   "made_up": true,
+   "file": "e2_navy_paving.pdf",
+   "pages": 4,
+   "sha256": "522c51cb438a57be2db041ba3949ab2c168ac2684ca4afded4e3c0fca1bed23e"
+  },
+  {
+   "id": "E3",
+   "made_up": true,
+   "file": "e3_hospital_beds.pdf",
+   "pages": 4,
+   "sha256": "1b2b8a4b5f2ce80e7835f1266304637b26156d1e29fc923692a2add06de0b9f3"
+  },
+  {
+   "id": "E4",
+   "made_up": true,
+   "file": "e4_arts_festival.pdf",
+   "pages": 4,
+   "sha256": "d9d0a5ff37b423fd5482cdce6a877b1c60bb2a41516932f55f1b9583a50ff25d"
+  },
+  {
+   "id": "E5",
+   "made_up": true,
+   "file": "e5_town_painting.pdf",
+   "pages": 4,
+   "sha256": "b7873c1c57647c40efe04ec431261a9e3e700daa299eb8395c73d04789a52e2f"
+  },
+  {
+   "id": "E6",
+   "made_up": true,
+   "file": "e6_college_bus.pdf",
+   "pages": 4,
+   "sha256": "25bd5d33bd16e2ce3fa3a3220732d887d2c17f892aac53ffdddb904fe6b6360b"
+  },
+  {
+   "id": "F1",
+   "made_up": true,
+   "file": "f1_theatre_seats.pdf",
+   "pages": 5,
+   "sha256": "78481f4ef94219080010bf0e0254b45924dcba1c7463a50db2e2bc6302f9afcd"
+  },
+  {
+   "id": "F2",
+   "made_up": true,
+   "file": "f2_school_canteen.pdf",
+   "pages": 4,
+   "sha256": "6bbc978848660142f38e09cf5b53e171ab5b8f03fd6904e2bc2992f53ae4b8ff"
+  },
+  {
+   "id": "F3",
+   "made_up": true,
+   "file": "f3_airport_cleaning.pdf",
+   "pages": 4,
+   "sha256": "6a89663c73e3335aab4a3c765fdeaea7137d530634b224306b13df030fe9fbd1"
+  },
+  {
+   "id": "F4",
+   "made_up": true,
+   "file": "f4_bridge_painting.pdf",
+   "pages": 4,
+   "sha256": "8a0194164033e9da7ab9903ff728aa6f9c42af755d19e08a6e2570682c2007b8"
+  },
+  {
+   "id": "F5",
+   "made_up": true,
+   "file": "f5_village_wells.pdf",
+   "pages": 4,
+   "sha256": "0298daf2babeafcef759c7d0eb7006f9eb41ea3c1e02fd1d5faa02a819b39ab1"
+  },
+  {
+   "id": "F6",
+   "made_up": true,
+   "file": "f6_office_move.pdf",
+   "pages": 4,
+   "sha256": "608e5165210ce1062a9663b203242379a4db2201557b0000d3ac855a1a08b750"
+  }
+ ]
+}

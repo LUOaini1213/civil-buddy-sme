@@ -10,6 +10,7 @@
   civil init                  在当前文件夹写一份 CIVIL.md（本工程说明，相当于 Codex 的 AGENTS.md）
   civil status                作业文件夹、工程说明、sandbox / approval、模型
   civil review <文稿>         不调模型：文稿里的数字在工地资料里有没有出处、有没有不该下的结论
+  civil terms <招标文件>      英文招标文件（PDF / Word）的 13 个条款：值、原文、页码，没有就写 not found；规则没找到的再问本机小模型（有才问，--model off 关掉）
   civil sandbox               系统级沙箱：本机内核能限制什么，并起一个受限进程当场自检
   civil plugin list | validate <目录> | install <目录或.zip> [--job] | remove <名> | trust <名> | untrust <名>
                               插件：自己公司的岗位（SOP + 表单模板 + 知识），纯声明、不含代码
@@ -34,7 +35,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from packing_assistant.runtime.civil_config import CONFIRM, CONFIRM_EN  # noqa: E402,F401  (one definition)
-VERBS = ("tui", "exec", "app", "mcp", "serve", "skills", "resume", "help", "init", "status", "review", "sandbox", "plugin", "desktop")
+VERBS = ("tui", "exec", "app", "mcp", "serve", "skills", "resume", "help", "init", "status", "review", "terms", "sandbox", "plugin", "desktop")
 
 
 def run_task(
@@ -466,6 +467,10 @@ def split_verb(argv: List[str]) -> tuple[str, List[str]]:
 
 def main(argv: Optional[List[str]] = None) -> int:
     verb, argv = split_verb(list(sys.argv[1:] if argv is None else argv))
+    if verb == "terms":
+        from packing_assistant.tools.english_terms import main as terms
+
+        return terms(argv)
     p = argparse.ArgumentParser(prog="civil", add_help=True)
     _common(p)
     args = p.parse_intermixed_args(argv)      # `civil plugin install --job <dir>`: options may sit between the words

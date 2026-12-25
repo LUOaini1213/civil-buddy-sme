@@ -98,6 +98,8 @@ CHECKS = (
     Check("pdf-grid", ("scripts/test_pdf_grid.py",)),
     Check("lots-addenda", ("scripts/test_lots_addenda.py",), timeout=600),
     Check("english-itt", ("scripts/test_english_itt.py",), timeout=600),
+    # the 13 terms of an English tender: gate, rules, a scripted model, scorer, made-up tenders (no model, no network, some seconds)
+    Check("english-terms", ("scripts/test_english_terms.py",)),
     Check("facade-tender", ("scripts/test_facade_tender.py",)),
     Check("facade-demo", ("scripts/test_facade_demo.py",)),
     # the partner's problem: tender and packing as one run that stays linked (tender_packing_link.py)

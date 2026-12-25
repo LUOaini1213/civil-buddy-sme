@@ -1,0 +1,943 @@
+{
+ "set": "made-up C",
+ "files": [
+  {
+   "id": "C1",
+   "file": "c1_hospital_catering.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "632deebdda952431a4c45a1c662bfef47e8ea313f7c58ad57688d53995b16099",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "11 September 2026",
+        "3.00 pm"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "Level 2 Procurement Office|Procurement Office",
+        "18 Northvale Road"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "2 years"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "5 months"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "8%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "$500",
+        "per day|each day|every day"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "absent": true
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "public liability",
+        "work injury compensation",
+        "food poisoning|product liability"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "45 days"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "price",
+        "50%",
+        "food quality",
+        "30%",
+        "staffing",
+        "20%"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "20 August 2026",
+        "2.00 pm",
+        "seminar room"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "Hospital's Standard Conditions for Services|Standard Conditions for Services"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "file": "c2_school_solar.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "5594d6de85d9403c9156694121a854c3a3498905bf708108e064f96a7042c809",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "2 June 2026",
+        "12 noon|noon"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "tenders@harrowvale.example"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "28 August 2026"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "90 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "£750",
+        "per week|each week|every week"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "12 months"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "public liability",
+        "professional indemnity"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "28 days"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "quality",
+        "60%",
+        "price",
+        "40%"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "14 May 2026",
+        "10.00 am"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "JCT"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "file": "c3_port_dredging.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "7ba38f7f68a1053c74fe609777c76a3669e3dd97930de64503a8aac041ca15e9",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "15 October 2026",
+        "14:00"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "tender box",
+        "Kestrel House"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "200 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "180 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "USD 50,000"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "USD 7,500",
+        "per day|each day|every day"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "absent": true
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "third party|third-party",
+        "marine|vessel"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "lowest"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "25 September 2026",
+        "09:30"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "FIDIC"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "file": "c4_library_software.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "80cc57f63963ee0383c13c0cd19f0dd435231b72a584e32e4d6af20fa883f22a",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "28 July 2026",
+        "5.00 pm|5:00 pm"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "GeBIZ"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "3 years"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "120 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "5%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "0.5%",
+        "per day|each day|every day"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "12 months"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "professional indemnity",
+        "cyber"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "functions|functional",
+        "45",
+        "price",
+        "35",
+        "support",
+        "20"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "7 July 2026",
+        "3.00 pm|3:00 pm"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "Conditions of Contract"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "C5",
+   "file": "c5_county_bridge.pdf",
+   "made_up": true,
+   "pages": 4,
+   "sha256": "b9c7f45f0cd565f02ce0a13d1953e23aaf29b2bd4fee9a78588f7b0b21bd8e6a",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "April 9, 2026",
+        "10:00 AM|10:00 a.m."
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "Alder County Courthouse|Courthouse"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "150 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "45 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "required": [
+      {
+       "has": [
+        "10%"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "performance_security": {
+     "required": [
+      {
+       "has": [
+        "100%"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "has": [
+        "5%"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "liquidated_damages": {
+     "required": [
+      {
+       "has": [
+        "$2,500",
+        "per day|each day|every day|per calendar day|each calendar day"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "1 year"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "general liability",
+        "automobile"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "30 days"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "required": [
+      {
+       "has": [
+        "lowest"
+       ],
+       "pages": [
+        4
+       ]
+      }
+     ]
+    },
+    "briefing": {
+     "required": [
+      {
+       "has": [
+        "March 24, 2026",
+        "1:00 PM|1:00 p.m."
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "conditions": {
+     "required": [
+      {
+       "has": [
+        "Oregon Standard Specifications|General Conditions"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "C6",
+   "file": "c6_temple_roof_quote.pdf",
+   "made_up": true,
+   "pages": 3,
+   "sha256": "9ba3a840e8adb7ffd768a7fd7a50a5b2728143e78fb2ffa452ed4137ab887f9b",
+   "terms": {
+    "closing": {
+     "required": [
+      {
+       "has": [
+        "18 May 2026"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "submission": {
+     "required": [
+      {
+       "has": [
+        "roof@oldmarkethall.example"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "period": {
+     "required": [
+      {
+       "has": [
+        "10 weeks"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "validity": {
+     "required": [
+      {
+       "has": [
+        "60 days"
+       ],
+       "pages": [
+        2
+       ]
+      }
+     ]
+    },
+    "tender_deposit": {
+     "absent": true
+    },
+    "performance_security": {
+     "absent": true
+    },
+    "liquidated_damages": {
+     "absent": true
+    },
+    "defects_liability": {
+     "required": [
+      {
+       "has": [
+        "2 years"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "insurance": {
+     "required": [
+      {
+       "has": [
+        "public liability"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "payment": {
+     "required": [
+      {
+       "has": [
+        "14 days"
+       ],
+       "pages": [
+        3
+       ]
+      }
+     ]
+    },
+    "award_criteria": {
+     "absent": true
+    },
+    "briefing": {
+     "absent": true
+    },
+    "conditions": {
+     "absent": true
+    }
+   }
+  }
+ ]
+}
